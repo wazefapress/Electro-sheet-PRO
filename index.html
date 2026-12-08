@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية</title>
+    
+    <!-- وسوم تحسين محركات البحث (SEO Meta Tags) -->
+    <meta name="description" content="تطبيق ويب تعليمي وتفاعلي باللغة العربية لاستعراض أوراق البيانات الفنية (Datasheets) للقطع الإلكترونية، مخططات الأطراف التفاعلية (Pinout)، طرق الفحص البارد والحار بالأفوميتر، أسباب التلف، والبدائل.">
+    <meta name="keywords" content="Datasheet, قطع إلكترونية, فحص بارد, فحص حار, أفوميتر, موسفت, دوائر متكاملة, صيانة إلكترونية, NE555, IRF540N, TL431, VIPer22A, ElectroSheet PRO">
+    <meta name="author" content="هيثم زيدان - Haytham Zeidan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#10b981">
+
+    <!-- وسوم المشاركة الاجتماعية (Open Graph & Twitter Cards) -->
+    <meta property="og:title" content="ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية">
+    <meta property="og:description" content="استكشف بيانات القطع الإلكترونية، مخططات الأطراف التفاعلية، وخطوات الفحص البارد والحار في موسوعة عربية متكاملة للمهندسين وفنيي الصيانة.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="ElectroSheet PRO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ElectroSheet PRO | مختبر بيانات وفحص القطع الإلكترونية">
+    <meta name="twitter:description" content="مرجعك التفاعلي لفهم طريقة عمل القطع الإلكترونية وفحصها العملي.">
+
+    <!-- بيانات مهيكلة لمحركات البحث (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "ElectroSheet PRO",
+          "alternateName": "الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "inLanguage": "ar",
+          "description": "تطبيق ويب تعليمي تفاعلي لاستعراض أوراق البيانات الفنية (Datasheets) للقطع الإلكترونية وطرق الفحص البارد والحار ومخططات الأطراف.",
+          "author": {
+            "@type": "Person",
+            "name": "Haytham Zeidan",
+            "url": "https://github.com/wazefapress"
+          }
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "دليل الفحص البارد والحار وأوراق البيانات للقطع الإلكترونية",
+          "inLanguage": "ar",
+          "proficiencyLevel": "Beginner to Expert"
+        }
+      ]
+    }
+    </script>
+
+    <!-- خطوط جوجل العربية والتقنية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pcb: {
+                            950: '#060d0a',
+                            900: '#0b1612',
+                            800: '#11241d',
+                            700: '#19362b',
+                            accent: '#10b981',
+                            gold: '#f59e0b',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* منع الخروج الأفقي للصفحة ككل مع ضمان سلاسة التمرير */
+        html, body {
+            max-width: 100vw;
+            overflow-x: clip;
+        }
+
+        /* خلفية هندسية تحاكي لوحة الدوائر المطبوعة PCB */
+        .pcb-grid-bg {
+            background-image: 
+                radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+        .light .pcb-grid-bg {
+            background-image: 
+                radial-gradient(rgba(16, 185, 129, 0.18) 1px, transparent 1px),
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+
+        /* شريط التمرير المخصص للوضعين العمودي والأفقي */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.15);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.8);
+        }
+
+        /* شريط تمرير أفقي أنيق ومرئي للمحتوى الأفقي */
+        .horizontal-scroller {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(16, 185, 129, 0.5) rgba(15, 23, 42, 0.1);
+        }
+        .horizontal-scroller::-webkit-scrollbar {
+            height: 5px;
+        }
+        .horizontal-scroller::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.5);
+            border-radius: 9999px;
+        }
+
+        /* إخفاء شريط التمرير مع الإبقاء على قابلية السحب */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* تأثيرات تفاعلية للأطراف في الرسم الهندسي */
+        .pin-node {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .pin-node:hover, .pin-node.active {
+            filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.8));
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-fast {
+            animation: pulse-glow 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes swipe-hint {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-6px); }
+        }
+        .animate-swipe-hint {
+            animation: swipe-hint 1.8s ease-in-out infinite;
+        }
+              /* تنسيق قسم الدعم وزر Patreon */
+.support-section {
+    background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+}
+.support-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+}
+.support-heart-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+.btn-patreon {
+    background: linear-gradient(to left, #ff424d, #e63946);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-patreon:hover {
+    background: linear-gradient(to left, #e63946, #d62839);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+}
+.btn-patreon i {
+    transition: transform 0.2s ease;
+}
+.btn-patreon:hover .fa-patreon {
+    transform: scale(1.15);
+}
+.btn-patreon:hover .fa-arrow-up-left-from-square {
+    transform: translate(-2px, -2px);
+}
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 pcb-grid-bg min-h-screen flex flex-col transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <!-- الشعار -->
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0" onclick="resetHome()">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-microchip text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-xl tracking-tight flex items-center gap-1.5 sm:gap-2">
+                        <span>ElectroSheet</span>
+                        <span class="text-[10px] sm:text-xs font-mono px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">PRO</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block">مختبر البيانات الفنية والفحص البارد والحار للقطع الإلكترونية</p>
+                </div>
+            </div>
+
+            <!-- مؤشر حالة المكتبة الخارجية -->
+            <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-fast"></span>
+                <span class="text-slate-600 dark:text-slate-300">المكتبة الخارجية:</span>
+                <span id="apiStatusText" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">متصل وجاهز</span>
+            </div>
+
+            <!-- أزرار التحكم (تثبيت التطبيق، مشاركة، المفضلة، المقارنة، الوضع الليلي) -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <!-- زر تثبيت التطبيق (PWA) -->
+                <button id="installAppBtn" onclick="handleInstallApp()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition cursor-pointer" title="تثبيت التطبيق على جهازك">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">تثبيت التطبيق</span>
+                </button>
+
+                <!-- زر مشاركة التطبيق والقطعة الحالية -->
+                <button onclick="shareAppOrPart()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer" title="مشاركة التطبيق وبيانات القطعة">
+                    <i class="fa-solid fa-share-nodes text-emerald-500"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <button onclick="openFavoritesModal()" class="relative p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="القطع المحفوظة في المفضلة">
+                    <i class="fa-solid fa-bookmark text-amber-500"></i>
+                    <span id="favCountBadge" class="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button onclick="openCompareModal()" class="relative p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5 text-xs font-bold" title="مقارنة القطع">
+                    <i class="fa-solid fa-code-compare text-cyan-500"></i>
+                    <span class="hidden lg:inline">مقارنة</span>
+                    <span id="compareCountBadge" class="px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-mono">0</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="تبديل المظهر">
+                    <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+    <!-- القسم الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+        
+        <!-- شريط البحث الذكي والفلاتر -->
+        <section class="mb-5 sm:mb-8 bg-white dark:bg-slate-900/90 rounded-2xl p-3.5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5">
+            <div class="flex flex-col lg:flex-row gap-3.5 sm:gap-4 items-stretch lg:items-center">
+                <!-- حقل البحث -->
+                <div class="relative flex-1 min-w-0">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-base sm:text-lg"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="ابحث برقم القطعة (NE555, IRF540N, TL431...) أو اجلب أي رقم..." 
+                        class="w-full pr-10 sm:pr-12 pl-28 sm:pl-36 py-3 sm:py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-xs sm:text-base font-medium transition"
+                        onkeyup="handleSearchInput(event)"
+                    >
+                    <button 
+                        onclick="triggerExternalFetch()" 
+                        id="aiFetchBtn"
+                        class="absolute left-1.5 top-1.5 bottom-1.5 px-2.5 sm:px-4 rounded-lg bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] sm:text-sm font-bold flex items-center gap-1.5 shadow-md transition cursor-pointer"
+                        title="جلب البيانات من المكتبة الخارجية والذكاء الاصطناعي"
+                    >
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        <span>جلب Datasheet</span>
+                    </button>
+                </div>
+
+                <!-- تصفية حسب الفئة مع أزرار تمرير أفقي وتلميح بصري -->
+                <div class="relative flex items-center gap-1 min-w-0">
+                    <button onclick="scrollElementHorizontally('categoryFilters', 180)" class="sm:hidden shrink-0 w-7 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-500 flex items-center justify-center border border-slate-200 dark:border-slate-700" title="تمرير لليمين">
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                    <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto horizontal-scroller pb-1.5 lg:pb-0 flex-1" id="categoryFilters">
+                        <button onclick="filterCategory('ALL')" data-cat="ALL" class="cat-btn active shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">الكل</button>
+                        <button onclick="filterCategory('IC')" data-cat="IC" class="cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">دوائر متكاملة IC</button>
+                        <button onclick="filterCategory('MOSFET')" data-cat="MOSFET" class="cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">ترانزستور / MOSFET</button>
+                        <button onclick="filterCategory('REGULATOR')" data-cat="REGULATOR" class="cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">منظمات جهد</button>
+                        <button onclick="filterCategory('OPTO')" data-cat="OPTO" class="cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">فوتوكبلر / عزل</button>
+                        <button onclick="filterCategory('POWER')" data-cat="POWER" class="cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">باور ودايود</button>
+                    </div>
+                    <button onclick="scrollElementHorizontally('categoryFilters', -180)" class="sm:hidden shrink-0 w-7 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-500 flex items-center justify-center border border-slate-200 dark:border-slate-700" title="تمرير لليسار">
+                        <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- اقتراحات سريعة للبحث الخارجي قابلة للتمرير الأفقي -->
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto horizontal-scroller pb-1 text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-bold text-slate-600 dark:text-slate-300 shrink-0"><i class="fa-solid fa-bolt text-amber-500 ml-1"></i>جرب جلب قطعة خارجية:</span>
+                <button onclick="quickSearchAndFetch('UC3842')" class="shrink-0 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 font-mono transition">UC3842</button>
+                <button onclick="quickSearchAndFetch('LM317')" class="shrink-0 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 font-mono transition">LM317</button>
+                <button onclick="quickSearchAndFetch('IR2110')" class="shrink-0 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 font-mono transition">IR2110</button>
+                <button onclick="quickSearchAndFetch('ESP32-WROOM-32')" class="shrink-0 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 font-mono transition">ESP32-WROOM-32</button>
+                <button onclick="quickSearchAndFetch('2N2222')" class="shrink-0 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-emerald-500 font-mono transition">2N2222</button>
+            </div>
+        </section>
+
+        <!-- شريط التنبيهات / الرسائل المخصصة (بديل alert) -->
+        <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-5 z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+
+        <!-- شاشة التحميل أثناء الاتصال بالمكتبة الخارجية والذكاء الاصطناعي -->
+        <div id="externalLoadingState" class="hidden mb-6 sm:mb-8 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-2xl text-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 text-2xl sm:text-3xl">
+                <i class="fa-solid fa-satellite-dish fa-bounce"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-1" id="loadingTitle">جاري الاتصال بمكتبة Octopart & AllDatasheet...</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4" id="loadingSubtitle">يتم الآن استخراج البيانات الهندسية، مخطط الأطراف، ومعايير الفحص البارد والحار</p>
+            <div class="max-w-md mx-auto bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="loadingProgressBar" class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full w-1/3 transition-all duration-500 rounded-full"></div>
+            </div>
+            <div class="mt-3 font-mono text-[11px] sm:text-xs text-emerald-500 break-all" id="loadingStepLog">[GET] /api/v4/parts/match?mpn=...</div>
+        </div>
+
+        <!-- شريط التنقل الأفقي السريع للقطع الإلكترونية (Carousel / Horizontal Scroller) على الشاشات الصغيرة والمتوسطة -->
+        <section class="lg:hidden mb-5 bg-white dark:bg-slate-900/90 rounded-2xl p-3 border border-slate-200 dark:border-slate-800 shadow-md">
+            <div class="flex items-center justify-between mb-2 px-1">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-microchip text-emerald-500"></i>
+                    <span>القطع المتوفرة (<span id="mobilePartsCountLabel">10</span>)</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
+                    <i class="fa-solid fa-arrows-left-right animate-swipe-hint"></i>
+                    <span>اسحب لليمين أو اليسار</span>
+                </div>
+            </div>
+            <div class="relative flex items-center gap-1.5">
+                <button onclick="scrollElementHorizontally('mobilePartsCarousel', 240)" class="shrink-0 w-8 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition" title="تمرير لليمين">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <div id="mobilePartsCarousel" class="flex items-stretch gap-2.5 overflow-x-auto horizontal-scroller pb-1.5 flex-1 snap-x snap-mandatory">
+                    <!-- يتم تعبئة بطاقات القطع الأفقية برمجياً -->
+                </div>
+                <button onclick="scrollElementHorizontally('mobilePartsCarousel', -240)" class="shrink-0 w-8 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 transition" title="تمرير لليسار">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- شبكة تخطيط المحتوى: القائمة الجانبية للقطع + بطاقة التفاصيل التفاعلية -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- القائمة الجانبية للقطع المتوفرة (تظهر على الشاشات الكبيرة كعمود جانبي وتبقى متاحة في الأسفل على الهواتف) -->
+            <aside class="order-2 lg:order-1 lg:col-span-4 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/30">
+                    <h2 class="font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-emerald-500"></i>
+                        <span>قاعدة البيانات المحلية والمستوردة</span>
+                    </h2>
+                    <span id="partsCountLabel" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 font-bold">10</span>
+                </div>
+                
+                <div id="partsListContainer" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[420px] lg:max-h-[680px] overflow-y-auto">
+                    <!-- يتم تعبئة العناصر برمجياً -->
+                </div>
+            </aside>
+
+            <!-- بطاقة التفاصيل التفاعلية الشاملة (8 أعمدة على الشاشات الكبيرة وتظهر أولاً على الهواتف) -->
+            <div class="order-1 lg:order-2 lg:col-span-8 min-w-0 w-full" id="detailPanelContainer">
+                <!-- يتم حقن محتوى القطعة المختارة هنا -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- نافذة المفضلة (Modal) -->
+    <div id="favoritesModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-amber-500"></i>
+                    <span>القطع المحفوظة في المفضلة</span>
+                </h3>
+                <button onclick="closeFavoritesModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-red-500/20 hover:text-red-500 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="favoritesListBody" class="p-4 max-h-96 overflow-y-auto space-y-2">
+                <!-- محتوى المفضلة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المقارنة (Modal) مع تمرير أفقي محسن للجداول -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-code-compare text-cyan-500"></i>
+                    <span>مقارنة المواصفات الفنية وطرق الفحص</span>
+                </h3>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="clearCompare()" class="text-xs px-2.5 py-1.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 font-bold">مسح الكل</button>
+                    <button onclick="closeCompareModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-red-500/20 hover:text-red-500 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- تلميح التمرير الأفقي للجدول -->
+            <div class="px-4 py-2 bg-cyan-500/10 border-b border-cyan-500/20 flex items-center justify-between text-[11px] text-cyan-700 dark:text-cyan-300 font-bold shrink-0">
+                <span><i class="fa-solid fa-arrows-left-right ml-1.5 animate-swipe-hint"></i>اسحب الجدول لليمين واليسار لمقارنة كافة الأعمدة</span>
+                <div class="flex items-center gap-1">
+                    <button onclick="scrollElementHorizontally('compareBody', 200)" class="px-2 py-0.5 rounded bg-white/60 dark:bg-slate-800 hover:text-emerald-500"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button onclick="scrollElementHorizontally('compareBody', -200)" class="px-2 py-0.5 rounded bg-white/60 dark:bg-slate-800 hover:text-emerald-500"><i class="fa-solid fa-chevron-left"></i></button>
+                </div>
+            </div>
+            <div id="compareBody" class="p-4 overflow-x-auto horizontal-scroller flex-1">
+                <!-- جدول المقارنة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إرشادات تثبيت التطبيق (PWA Install Guide Modal) -->
+    <div id="installGuideModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-emerald-600/10">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>تثبيت ElectroSheet PRO كتطبيق</span>
+                </h3>
+                <button onclick="closeInstallGuideModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-red-500/20 hover:text-red-500 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <p class="leading-relaxed">يمكنك تثبيت التطبيق على شاشة جهازك الرئيسية للوصول السريع والعمل بملء الشاشة:</p>
+                
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                    <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-brands fa-android text-emerald-500 text-base"></i>
+                        <span>على هواتف أندرويد (Chrome):</span>
+                    </div>
+                    <p>اضغط على قائمة المتصفح (<strong>⋮</strong>) في الأعلى ثم اختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                    <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-brands fa-apple text-slate-400 text-base"></i>
+                        <span>على هواتف آيفون وآيباد (Safari):</span>
+                    </div>
+                    <p>اضغط على زر المشاركة <i class="fa-solid fa-arrow-up-from-bracket text-cyan-500 mx-1"></i> في الشريط السفلي ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                    <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-desktop text-amber-500 text-base"></i>
+                        <span>على الكمبيوتر (Chrome / Edge):</span>
+                    </div>
+                    <p>انقر على أيقونة التثبيت <i class="fa-solid fa-laptop-medical text-emerald-500 mx-1"></i> الموجودة في أقصى شريط العنوان بالأعلى.</p>
+                </div>
+
+                <button onclick="closeInstallGuideModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">فهمت ذلك</button>
+            </div>
+        </div>
+    </div>
+
+                
+                
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon fs-5"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square small opacity-75"></i>
+                </a>
+
+            
+    <!-- تذييل الصفحة الاحترافي وحقوق التطوير -->
+    <footer class="mt-10 sm:mt-14 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/85 backdrop-blur-md py-6 sm:py-8 text-xs text-slate-600 dark:text-slate-400 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- معلومات التطبيق -->
+            <div class="flex items-center gap-3 text-center md:text-right">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500 shrink-0">
+                    <i class="fa-solid fa-microchip text-base"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-slate-800 dark:text-slate-200 text-sm">
+                         <span class="text-emerald-600 dark:text-emerald-400 font-mono">ElectroSheet PRO</span> 
+                    </p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">المرجع التفاعلي لبيانات وفحص القطع الإلكترونية — مدعوم بقواعد بيانات Datasheets</p>
+                </div>
+            </div>
+
+            <!-- حقوق التطوير والتصميم + رابط GitHub الاحترافي -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-300 text-center">
+                    تطوير وتصميم: <strong class="text-slate-900 dark:text-white">هيثم زيدان (Haytham Zeidan)</strong> &copy; 2026
+                </p>
+                <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-emerald-600 text-white border border-slate-700 dark:border-slate-700 hover:border-emerald-500 font-mono font-bold text-xs shadow-md transition-all duration-300">
+                    <i class="fa-brands fa-github text-base group-hover:scale-110 transition-transform"></i>
+                    <span>github.com/wazefapress</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70 group-hover:opacity-100"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. قاعدة البيانات المحلية الشاملة لأشهر القطع الإلكترونية في الصيانة
+        // =========================================================================
+        const partsDatabase = [
+            {
+                id: "NE555",
+                partNumber: "NE555",
+                name: "مؤقت ومذبذب دقيق (Precision Timer IC)",
+                category: "IC",
+                categoryLabel: "دوائر متكاملة IC",
+                packageType: "DIP-8 / SOIC-8",
+                pinCount: 8,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "أشهر دائرة متكاملة لتوليد النبضات والتأخير الزمني وتعديل عرض النبضة (PWM) في الدوائر الإلكترونية.",
+                specs: {
+                    voltage: "4.5V إلى 16V DC",
+                    current: "حتى 200mA على طرف الخرج",
+                    power: "600mW كحد أقصى",
+                    frequency: "حتى 500kHz",
+                    temp: "0°C إلى 70°C"
+                },
+                pins: [
+                    { num: 1, name: "GND", desc: "الطرف الأرضي (السالب 0V) للدائرة." },
+                    { num: 2, name: "TRIG", desc: "مدخل القدح (Trigger) - يبدأ التوقيت عندما ينخفض الجهد عن 1/3 من Vcc." },
+                    { num: 3, name: "OUT", desc: "طرف الخرج (Output) - يعطي موجة مربعة عالية أو منخفضة." },
+                    { num: 4, name: "RESET", desc: "إعادة الضبط - يوقف عمل المؤقت عند توصيله بالأرضي، ويُربط عادةً بـ Vcc." },
+                    { num: 5, name: "CTRL", desc: "جهد التحكم - يُوصل بمكثف 10nF للأرضي لمنع التشويش." },
+                    { num: 6, name: "THRES", desc: "العتبة (Threshold) - ينهي دورة التوقيت عند وصول الجهد إلى 2/3 من Vcc." },
+                    { num: 7, name: "DISCH", desc: "التفريغ (Discharge) - يفرغ شحنة مكثف التوقيت الخارجي." },
+                    { num: 8, name: "VCC", desc: "طرف التغذية الموجبة (+4.5V إلى +16V)." }
+                ],
+                workingPrinciple: "تحتوي شريحة NE555 داخلياً على مقسم جهد من 3 مقاومات متساوية (5kΩ لكل مقاومة) ومقارنين (Comparators) وقلاب (Flip-Flop) وترانزستور تفريغ. تعمل في وضعين رئيسيين: وضع غير مستقر (Astable) لتوليد نبضات مستمرة، ووضع أحادي الاستقرار (Monostable) لتوليد نبضة تأخير زمني واحدة عند القدح.",
+                coldTesting: {
+                    tool: "الأفوميتر الرقمي على وضع الدايود (Diode Mode) والأوم (Ω)",
+                    steps: [
+                        "افصل التغذية الكهربائية تماماً عن البوردة وفرّغ المكثفات.",
+                        "ضع المجس الأسود للأفوميتر على الطرف 1 (GND) والمجس الأحمر على الطرف 8 (VCC) على وضع الدايود.",
+                        "قم بعكس المجسات (الأحمر على GND والأسود على VCC) للتأكد من عدم وجود قصر داخلي.",
+                        "افحص الممانعة بين طرف الخرج (Pin 3) والأرضي (Pin 1) وبين الخرج والتغذية (Pin 8)."
+                    ],
+                    healthyReading: "قراءة دايود (0.5V - 0.8V) في اتجاه واحد وممانعة عالية أو ما لا نهاية (OL) في الاتجاه المعاكس بين VCC و GND.",
+                    faultyReading: "صفارة مستمرة (0.00V - 0.05V) بين Pin 1 و Pin 8 أو بين Pin 3 والأرضي تدل على تلف داخلي وقصر (Short)."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) وجهاز الأوسيلوسكوب (Oscilloscope)",
+                    safety: "تأكد من ضبط جهد التغذية ألا يتجاوز 16V لتجنب احتراق الشريحة فوراً.",
+                    steps: [
+                        "قم بتوصيل التغذية وقس الجهد على الطرف 8 (VCC) بالنسبة للأرضي (Pin 1) للتأكد من وصول الجهد.",
+                        "تأكد أن الطرف 4 (RESET) يحمل جهداً موجباً (قريب من Vcc) وليس 0V.",
+                        "قس جهد الطرف 5 (CTRL) ويجب أن يساوي ثلثي جهد التغذية (2/3 Vcc).",
+                        "افحص إشارة الخرج على الطرف 3 بالأوسيلوسكوب لمشاهدة الموجة المربعة، أو بالأفوميتر لملاحظة تغير الجهد."
+                    ]
+                },
+                applications: [
+                    "دوائر توليد النبضات والمذبذبات (Pulse Generators)",
+                    "التحكم في سرعة المحركات وإضاءة LED عبر تقنية PWM",
+                    "دوائر التأخير الزمني (Timer Relays)",
+                    "أجهزة الإنذار وأصوات التنبيه"
+                ],
+                failureCauses: [
+                    "تجاوز جهد التغذية للحد الأقصى المسموح به (أكثر من 16V-18V).",
+                    "سحب تيار زائد من طرف الخرج (Pin 3) يتعدى 200mA بدون ترانزستور قيادة.",
+                    "عكس قطبية التغذية بين VCC و GND.",
+                    "الجهود العكسية المرتدة من الملفات والريليهات لعدم وجود دايود حماية (Flyback Diode)."
+                ],
+                equivalents: ["LM555", "TLC555 (CMOS منخفض الاستهلاك)", "NE556 (مؤقت مزدوج 14 طرف)"]
+            },
+            {
+                id: "IRF540N",
+                partNumber: "IRF540N",
+                name: "ترانزستور موسفت قناة N للقدرة (N-Channel Power MOSFET)",
+                category: "MOSFET",
+                categoryLabel: "ترانزستور / MOSFET",
+                packageType: "TO-220AB",
+                pinCount: 3,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "موسفت قدرة عالي الكفاءة بمقاومة تشغيل منخفضة جداً (44mΩ)، مثالي للتحكم في الأحمال عالية التيار والانفرترات.",
+                specs: {
+                    voltage: "100V (Vds) / ±20V (Vgs)",
+                    current: "33A مستمر / 110A نبضي",
+                    power: "130W مع مشتت حراري",
+                    frequency: "تبديل سريع (زمن صعود 35ns)",
+                    temp: "-55°C إلى 175°C"
+                },
+                pins: [
+                    { num: 1, name: "Gate (G)", desc: "البوابة - طرف التحكم بالجهد لفتح وإغلاق القناة بين المصرف والمنبع." },
+                    { num: 2, name: "Drain (D)", desc: "المصرف - متصل أيضاً بالجسم المعدني الخلفي للموسفت." },
+                    { num: 3, name: "Source (S)", desc: "المنبع - يُربط عادةً بالأرضي أو الحمل." }
+                ],
+                workingPrinciple: "يعمل الموسفت كمفتاح إلكتروني يتم التحكم فيه بالجهد (Voltage-Controlled). عند تطبيق جهد موجب على البوابة (Gate) أعلى من جهد العتبة (Vgs(th) ≈ 2V-4V) بالنسبة للمنبع (Source)، تتكون قناة موصلة بين Drain و Source بمقاومة ضئيلة جداً، مما يسمح بمرور تيار كبير بأقل فقد حراري.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود (Diode Mode)",
+                    steps: [
+                        "أفرغ شحنة البوابة بلمس الأطراف الثلاثة معاً بقطعة معدنية قبل القياس.",
+                        "ضع المجس الأسود على Drain (الطرف 2) والمجس الأحمر على Source (الطرف 3): يجب أن تقرأ دايود الحماية الداخلي (حوالي 0.45V - 0.60V).",
+                        "اعكس المجسات (الأحمر على Drain والأسود على Source): يجب أن يعطي قراءة مفتوحة (OL).",
+                        "لإجراء اختبار القدح: المس البوابة (Gate) بالمجس الأحمر لحظياً ثم أعده إلى Drain؛ ستنخفض القراءة بشدة دلالة على فتح القناة، وتعود لـ OL عند تفريغ البوابة."
+                    ],
+                    healthyReading: "دايود سليم (0.5V) بين Source و Drain في اتجاه واحد، و OL بين Gate وباقي الأطراف.",
+                    faultyReading: "قصر (Short 0.00V) بين Drain و Source في الاتجاهين، أو تسريب بين البوابة (Gate) وأي طرف آخر."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) والأوسيلوسكوب",
+                    safety: "احذر من لمس المشتت المعدني لأنه متصل مباشرة بطرف Drain وقد يحمل جهداً مرتفعاً.",
+                    steps: [
+                        "قس جهد البوابة (Gate) بالنسبة للمنبع (Source)؛ يجب أن يكون بين 10V و 15V عند التفعيل الكامل.",
+                        "قس الهبوط في الجهد بين Drain و Source أثناء التشغيل؛ يجب أن يكون قريباً جداً من 0V.",
+                        "في دوائر التقطيع (PWM)، افحص موجة البوابة بالأوسيلوسكوب للتأكد من نظافة حواف الصعود والهبوط."
+                    ]
+                },
+                applications: [
+                    "محولات الطاقة والانفرترات (DC-AC Inverters)",
+                    "دوائر قيادة المحركات (Motor Drivers / H-Bridge)",
+                    "مزودات الطاقة التبديلية (SMPS) وشواحن البطاريات",
+                    "أنظمة الطاقة الشمسية ومنظمات الشحن MPPT"
+                ],
+                failureCauses: [
+                    "ارتفاع درجة الحرارة بسبب ضعف التبريد أو تلف معجون التبريد الحراري.",
+                    "تطبيق جهد على البوابة (Gate) يتجاوز ±20V مما يؤدي لثقب طبقة الأكسيد العازلة.",
+                    "ارتفاع التيار المفاجئ أو حدوث قصر في الحمل.",
+                    "بطء إشارة القيادة على البوابة مما يبقي الموسفت في المنطقة الخطية ويسخنه بسرعة."
+                ],
+                equivalents: ["IRF540", "IRFZ44N (لجهود حتى 55V)", "STP36NF06L", "IRF3205 (تيار أعلى 110A)"]
+            },
+            {
+                id: "L7805CV",
+                partNumber: "L7805CV",
+                name: "منظم جهد خطي موجب 5 فولت (Linear Voltage Regulator)",
+                category: "REGULATOR",
+                categoryLabel: "منظمات جهد",
+                packageType: "TO-220",
+                pinCount: 3,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "منظم جهد خطي قياسي يوفر خرجاً ثابتاً ومستقراً بقيمة +5V DC مع حماية داخلية ضد الحرارة والقصر.",
+                specs: {
+                    voltage: "دخل 7V إلى 35V — خرج ثابت 5V (±2%)",
+                    current: "حتى 1.5A مع مشتت حراري",
+                    power: "يعتمد على فرق الجهد (Vin - Vout) × I",
+                    frequency: "تنظيم خطي DC",
+                    temp: "0°C إلى 125°C"
+                },
+                pins: [
+                    { num: 1, name: "Input (IN)", desc: "مدخل الجهد غير المنظم (يجب أن يكون أعلى من 7V)." },
+                    { num: 2, name: "Ground (GND)", desc: "الطرف الأرضي المشترك (متصل أيضاً بالجسم المعدني)." },
+                    { num: 3, name: "Output (OUT)", desc: "مخرج الجهد المنظم الثابت +5V DC." }
+                ],
+                workingPrinciple: "يحتوي المنظم داخلياً على مرجع جهد زينر ومضخم خطأ وترانزستور تمرير، حيث يقوم بتبديد فرق الجهد الزائد بين الدخل والخرج على شكل حرارة للحفاظ على استقرار جهد الخرج عند 5V مهما تغير الحمل ضمن الحدود المسموحة.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود والأوم",
+                    steps: [
+                        "ضع المجس الأسود على الطرف الأوسط (GND) وقس بين GND و Input ثم بين GND و Output.",
+                        "اعكس المجسات وقس الممانعة بين Input و Output للتأكد من عدم وجود قصر مباشر بينهما."
+                    ],
+                    healthyReading: "ممانعة مرتفعة (أكثر من 500Ω) وقراءة دايود طبيعية دون أي صفارة قصر.",
+                    faultyReading: "صفارة قصر (0Ω) بين Output و GND أو بين Input و Output (مما يمرر جهد الدخل العالي للخرج ويحرق الدوائر)."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر الرقمي (DC Volt)",
+                    safety: "تأكد أن جهد الدخل لا يقل عن 7V ولا يزيد عن 35V.",
+                    steps: [
+                        "ضع المجس الأسود على الطرف 2 (GND).",
+                        "قس الطرف 1 (Input) للتأكد من وجود جهد دخل مناسب (مثلاً 9V أو 12V).",
+                        "قس الطرف 3 (Output) ويجب أن يعطي قراءة دقيقة بين 4.85V و 5.15V."
+                    ]
+                },
+                applications: [
+                    "تغذية المتحكمات الدقيقة (Arduino, PIC, AVR)",
+                    "دوائر المنطق الرقمي TTL والحساسات",
+                    "بطاقات التحكم في الأجهزة المنزلية والغسالات",
+                    "مزودات الطاقة المخبرية البسيطة"
+                ],
+                failureCauses: [
+                    "تبديد قدرة حرارية عالية جداً نتيجة فرق جهد كبير بين الدخل والخرج مع سحب تيار مرتفع.",
+                    "حدوث قصر (Short) في الدائرة المغذاة على خط الـ 5V.",
+                    "تطبيق جهد عكسي على الخرج أعلى من جهد الدخل بدون دايود حماية."
+                ],
+                equivalents: ["LM7805", "KA7805", "UA7805", "AMS1117-5.0 (لتيارات حتى 1A بصيغة SMD)"]
+            },
+            {
+                id: "PC817",
+                partNumber: "PC817",
+                name: "عازل ضوئي فوتوكبلر (Optocoupler / Phototransistor)",
+                category: "OPTO",
+                categoryLabel: "فوتوكبلر / عزل",
+                packageType: "DIP-4",
+                pinCount: 4,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "عنصر عزل ضوئي ينقل إشارة التغذية العكسية (Feedback) بين دائرة الجهد المنخفض والجهد المرتفع دون أي اتصال كهربائي مباشر.",
+                specs: {
+                    voltage: "عزل حتى 5000Vrms — جهد مجمع-باعث 80V",
+                    current: "تيار LED حتى 50mA — تيار الترانزستور 50mA",
+                    power: "200mW كحد أقصى",
+                    frequency: "تردد قطع 80kHz",
+                    temp: "-30°C إلى 100°C"
+                },
+                pins: [
+                    { num: 1, name: "Anode (+)", desc: "مصعد الدايود الضوئي الداخلي (IR LED)." },
+                    { num: 2, name: "Cathode (-)", desc: "مهبط الدايود الضوئي الداخلي." },
+                    { num: 3, name: "Emitter (E)", desc: "باعث الترانزستور الضوئي في جهة الجهد العالي." },
+                    { num: 4, name: "Collector (C)", desc: "مجمع الترانزستور الضوئي (متصل بـ Feedback في IC الباور)." }
+                ],
+                workingPrinciple: "يتكون من دايود باعث للأشعة تحت الحمراء (IR LED) في جهة الدخل، يقابله ترانزستور ضوئي (Phototransistor) في جهة الخرج معزول عنه بوسط شفاف عازل للكهرباء. عندما يمر تيار في الدايود (Pin 1-2)، يضيء ويحفز قاعدة الترانزستور الضوئي ليسمح بمرور التيار بين Pin 4 و Pin 3.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود",
+                    steps: [
+                        "قس الطرف 1 (المجس الأحمر) والطرف 2 (المجس الأسود): يجب أن يعطي قراءة دايود عادي (حوالي 1.0V إلى 1.2V) وعند العكس يعطي OL.",
+                        "قس الطرف 3 والطرف 4 في الاتجاهين: يجب أن يعطي قراءة مفتوحة (OL) تماماً طالما لا يمر تيار في الدايود."
+                    ],
+                    healthyReading: "1.1V تقريباً بين 1 و 2 في اتجاه واحد، و OL بين 3 و 4 في الاتجاهين.",
+                    faultyReading: "قصر أو قراءة مفتوحة في الاتجاهين بين 1 و 2، أو وجود توصيل/قصر بين 3 و 4 بدون تغذية."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) ومصدر جهد 5V مع مقاومة 1kΩ",
+                    safety: "انتبه! في دوائر الباور (SMPS) يكون الطرفان 3 و 4 في المنطقة الحارة (Hot Side) ذات الجهد المرتفع.",
+                    steps: [
+                        "للفحص خارج الدائرة: طبق 5V عبر مقاومة 1kΩ على الطرف 1 (+) والطرف 2 (-).",
+                        "ستلاحظ انخفاض المقاومة بين الطرف 4 و 3 إلى قيمة صغيرة جداً (توصيل كامل).",
+                        "أثناء العمل في البوردة: وجود جهد حوالي 1.1V بين 1 و 2 يؤكد وصول إشارة التنظيم."
+                    ]
+                },
+                applications: [
+                    "دوائر التغذية العكسية (Feedback) في جميع شواحن ومزودات الطاقة SMPS",
+                    "عزل مداخل ومخارج وحدات التحكم الصناعية PLC",
+                    "حماية المتحكمات الدقيقة من الجهد العالي في دوائر الترياك والريليه"
+                ],
+                failureCauses: [
+                    "ضعف كفاءة نقل التيار (CTR) بمرور الزمن والحرارة مما يسبب تذبذب جهد الخرج في الباور.",
+                    "تلف دائرة TL431 المرتبطة به مما يمرر تياراً زائداً يحرق الدايود الداخلي.",
+                    "ارتفاع جهد مفاجئ (Surge) يتجاوز عزل القطعة."
+                ],
+                equivalents: ["EL817", "LTV-817", "TLP521", "K1010"]
+            },
+            {
+                id: "TL431",
+                partNumber: "TL431",
+                name: "مرجع جهد زينر قابل للبرمجة (Programmable Shunt Regulator)",
+                category: "REGULATOR",
+                categoryLabel: "منظمات جهد",
+                packageType: "TO-92 / SOT-23",
+                pinCount: 3,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "زينر ذكي قابل للضبط بجهد مرجعي 2.495V، يُعد العقل المدبر لتثبيت جهد الخرج بالتعاون مع الفوتوكبلر في مزودات الطاقة.",
+                specs: {
+                    voltage: "قابل للضبط من 2.5V إلى 36V (مرجع 2.495V)",
+                    current: "من 1mA إلى 100mA",
+                    power: "700mW (TO-92)",
+                    frequency: "استجابة سريعة للتغيرات",
+                    temp: "-40°C إلى 125°C"
+                },
+                pins: [
+                    { num: 1, name: "Reference (R)", desc: "طرف المرجع - يُقارن جهده داخلياً بـ 2.495V عبر مقسم مقاومات." },
+                    { num: 2, name: "Anode (A)", desc: "المصعد - يُربط بالأرضي في جهة الخرج (Cold Ground)." },
+                    { num: 3, name: "Cathode (K)", desc: "المهبط - يُربط بمهبط الفوتوكبلر لتنظيم التيار المار فيه." }
+                ],
+                workingPrinciple: "يعمل كزينر مثالي بمضخم خطأ داخلي. يراقب الجهد على طرف Reference (Pin 1) القادم من مقسم جهد على خط الخرج. بمجرد أن يتجاوز جهد Pin 1 قيمة 2.495V، يفتح TL431 المسار بين Cathode و Anode ليزداد تيار الفوتوكبلر، مما يخبر آيسي الباور بتقليل عرض النبضة لتثبيت الجهد.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود",
+                    steps: [
+                        "ضع المجس الأحمر على Anode (الطرف 2) والمجس الأسود على Cathode (الطرف 3): سيعطي قراءة دايود (حوالي 0.6V - 0.75V).",
+                        "اعكس المجسات بين 2 و 3: يجب أن يعطي قراءة مفتوحة (OL) أو مرتفعة جداً.",
+                        "قس بين Reference (الطرف 1) و Anode (الطرف 2): يعطي قراءة دايود في اتجاه واحد."
+                    ],
+                    healthyReading: "عدم وجود أي قصر (0Ω) بين الأطراف الثلاثة، وقراءة دايود سليمة بين Anode و Cathode.",
+                    faultyReading: "قصر مباشر بين Cathode و Anode (يؤدي لانخفاض جهد خرج الباور بشدة) أو فتح كامل (يؤدي لارتفاع جهد الخرج وانفجار المكثفات)."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر الرقمي (DC Volt)",
+                    safety: "يُفحص في المنطقة الباردة (Cold Side) بالنسبة لأرضي الخرج.",
+                    steps: [
+                        "ضع المجس الأسود على Anode (الأرضي).",
+                        "قس الجهد على الطرف 1 (Reference): في أي دائرة سليمة ومستقرة يجب أن يساوي 2.50V بدقة متناهية.",
+                        "إذا كان الجهد على Pin 1 أقل من 2.5V أو أعلى بكثير مع عدم استقرار الخرج، فالقطعة أو مقاومات المقسم تالفة."
+                    ]
+                },
+                applications: [
+                    "دوائر تثبيت الجهد في شواحن الهواتف، شاشات التلفاز، وباور الكمبيوتر",
+                    "مقارنات الجهد ومؤشرات مستوى شحن البطاريات",
+                    "مصادر الجهد المرجعي الدقيقة في أجهزة القياس"
+                ],
+                failureCauses: [
+                    "تغير قيمة إحدى مقاومتي مقسم الجهد المرتبطة بطرف Reference.",
+                    "ارتفاع مفاجئ في جهد الخرج يتجاوز 36V.",
+                    "الرطوبة والأكسدة حول أرجل القطعة مما يغير الجهد المرجعي الدقيق."
+                ],
+                equivalents: ["KA431", "AZ431", "LM431", "AS431"]
+            },
+            {
+                id: "VIPer22A",
+                partNumber: "VIPer22A",
+                name: "آيسي تقطيع طاقة مدمج بموسفت (SMPS Power Switcher IC)",
+                category: "IC",
+                categoryLabel: "دوائر متكاملة IC",
+                packageType: "DIP-8 / SO-8",
+                pinCount: 8,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "دائرة تقطيع طاقة شهيرة تدمج متحكم PWM مع موسفت قدرة 730V في شريحة واحدة لتغذية دوائر الاستعداد (Standby) والأجهزة المنزلية.",
+                specs: {
+                    voltage: "جهد الموسفت 730V — جهد التغذية VDD من 9V إلى 38V",
+                    current: "تيار الذروة 0.7A (قدرة حتى 12W-20W)",
+                    power: "12W (مدخل أوروبي) / 7W (مدخل عالمي)",
+                    frequency: "تردد تقطيع ثابت 60kHz",
+                    temp: "-40°C إلى 150°C"
+                },
+                pins: [
+                    { num: 1, name: "SOURCE", desc: "منبع الموسفت الداخلي (متصل بالأرضي الحار Hot GND)." },
+                    { num: 2, name: "SOURCE", desc: "منبع الموسفت الداخلي (متصل مع الطرف 1 لتقليل المقاومة)." },
+                    { num: 3, name: "FB", desc: "التغذية العكسية (Feedback) - يستقبل الإشارة من الفوتوكبلر." },
+                    { num: 4, name: "VDD", desc: "تغذية الآيسي المستمرة (تبدأ من 14.5V للإقلاع)." },
+                    { num: 5, name: "DRAIN", desc: "مصرف الموسفت الداخلي (متصل بملف المحول الرئيسي 310V DC)." },
+                    { num: 6, name: "DRAIN", desc: "مصرف الموسفت الداخلي (متصل داخلياً مع 5, 7, 8)." },
+                    { num: 7, name: "DRAIN", desc: "مصرف الموسفت الداخلي." },
+                    { num: 8, name: "DRAIN", desc: "مصرف الموسفت الداخلي." }
+                ],
+                workingPrinciple: "عند توصيل الكهرباء، يشحن تيار البدء الداخلي مكثف VDD (على الطرف 4) من جهد الـ Drain العالي حتى يصل إلى 14.5V، فيبدأ المذبذب الداخلي بتقطيع التيار عبر ملف المحول بتردد 60kHz، ثم تتولى لفة التغذية المساعدة بالمحول إمداد VDD بالجهد المستمر، بينما يتحكم الطرف 3 (FB) بعرض النبضة لتثبيت جهد الخرج.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود والأوم",
+                    steps: [
+                        "أفرغ المكثف الكبير (400V) قبل لمس البوردة نهائياً!",
+                        "قس على وضع الدايود بين أطراف Drain (5-8) وأطراف Source (1-2): يجب أن يقرأ دايود الحماية الداخلي في اتجاه واحد (0.5V) و OL في الاتجاه الآخر.",
+                        "قس الممانعة بين VDD (Pin 4) و Source (Pin 1-2): يجب ألا يكون هناك قصر."
+                    ],
+                    healthyReading: "عدم وجود قصر بين Drain و Source، وعدم وجود قصر على طرف VDD (Pin 4).",
+                    faultyReading: "قصر تام (0Ω) بين أطراف 5-8 و 1-2 (غالباً يصاحبه احتراق فيوز الدخل ومقاومة الحماية) أو قصر على طرف VDD."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) مع محول عزل (Isolation Transformer)",
+                    safety: "تحذير شديد: جميع أطراف هذه القطعة تعمل على جهد الشبكة الخطير (310V DC). لا تلمس البوردة بيدك أبداً.",
+                    steps: [
+                        "ضع المجس الأسود على Source (Pin 1-2).",
+                        "قس الجهد على Drain (Pin 5-8): يجب أن تجد حوالي 300V - 315V DC.",
+                        "قس الجهد على VDD (Pin 4): يجب أن يكون مستقراً بين 12V و 18V. إذا كان الجهد يتذبذب صعوداً وهبوطاً (9V إلى 14.5V)، فهناك قصر في الخرج أو تلف في مكثف VDD الصغير."
+                    ]
+                },
+                applications: [
+                    "كروت التحكم في الغسالات الأوتوماتيك، الثلاجات، والمكيفات",
+                    "أجهزة الاستقبال الفضائي (الريسيفر) ومشغلات DVD",
+                    "دوائر الاستعداد (Standby Power) في شاشات التلفاز"
+                ],
+                failureCauses: [
+                    "ارتفاع مفاجئ في كهرباء المنزل (Surge) أو تلف الفاريستور.",
+                    "جفاف مكثف التنعيم الرئيسي (400V) مما يسبب تموجات عالية تحرق الموسفت الداخلي.",
+                    "تلف دايود السنابر (Snubber Diode) أو مكثفه الموازي لملف المحول.",
+                    "جفاف مكثف التغذية المساعدة (المتصل بـ Pin 4 VDD) مما يسبب تقطع التشغيل."
+                ],
+                equivalents: ["VIPer12A (قدرة أقل قليلاً 8W)", "AP8012", "THX203H (مع تعديل بسيط)", "DK112"]
+            },
+            {
+                id: "LM358",
+                partNumber: "LM358",
+                name: "مضخم عمليات مزدوج منخفض الطاقة (Dual Operational Amplifier)",
+                category: "IC",
+                categoryLabel: "دوائر متكاملة IC",
+                packageType: "DIP-8 / SOIC-8",
+                pinCount: 8,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "دائرة متكاملة تحتوي على مضخمي عمليات مستقلين يعملان بمصدر تغذية أحادي أو مزدوج، وتُستخدم بكثرة في دوائر الحساسات والشواحن.",
+                specs: {
+                    voltage: "3V إلى 32V (مصدر أحادي) أو ±1.5V إلى ±16V",
+                    current: "تيار خرج حتى 40mA لكل قناة",
+                    power: "830mW كحد أقصى",
+                    frequency: "عرض نطاق 1MHz",
+                    temp: "0°C إلى 70°C"
+                },
+                pins: [
+                    { num: 1, name: "OUT 1", desc: "مخرج مضخم العمليات الأول." },
+                    { num: 2, name: "IN 1 (-)", desc: "المدخل العاكس (Inverting Input) للمضخم الأول." },
+                    { num: 3, name: "IN 1 (+)", desc: "المدخل غير العاكس (Non-Inverting Input) للمضخم الأول." },
+                    { num: 4, name: "GND / V-", desc: "الطرف الأرضي أو التغذية السالبة." },
+                    { num: 5, name: "IN 2 (+)", desc: "المدخل غير العاكس للمضخم الثاني." },
+                    { num: 6, name: "IN 2 (-)", desc: "المدخل العاكس للمضخم الثاني." },
+                    { num: 7, name: "OUT 2", desc: "مخرج مضخم العمليات الثاني." },
+                    { num: 8, name: "VCC / V+", desc: "طرف التغذية الموجبة (+3V إلى +32V)." }
+                ],
+                workingPrinciple: "يحتوي كل مضخم عمليات على مرحلتين: مرحلة دخل تفاضلي تقارن الجهد بين المدخل الموجب (+) والسالب (-)، ومرحلة خرج تكبّر الفرق بمعامل كسب عالٍ جداً. يُستخدم كمقارن جهد، أو مكبر إشارة، أو لمراقبة التيار المار عبر مقاومة استشعار (Shunt Resistor).",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود والأوم",
+                    steps: [
+                        "قس بين الطرف 8 (VCC) والطرف 4 (GND) للتأكد من عدم وجود قصر في التغذية.",
+                        "قس الممانعة بين أطراف الخرج (Pin 1 و Pin 7) والأرضي."
+                    ],
+                    healthyReading: "عدم وجود أي قصر (0Ω) بين أطراف التغذية أو المخارج والأرضي.",
+                    faultyReading: "قصر بين Pin 8 و Pin 4، أو التصاق الخرج (Pin 1 أو Pin 7) بالأرضي أو بالتغذية."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر الرقمي (DC Volt)",
+                    safety: "تأكد من عدم تطبيق جهد على المداخل أعلى من جهد التغذية VCC.",
+                    steps: [
+                        "تأكد من وجود جهد التغذية الصحيح على الطرف 8 بالنسبة للطرف 4.",
+                        "قارن الجهد على المدخلين (Pin 3 و Pin 2): في وضع المقارن، إذا كان جهد (+) أعلى من (-)، يجب أن يكون الخرج (Pin 1) مرتفعاً (قريب من Vcc - 1.5V)، وإذا كان (-) أعلى، يجب أن يكون الخرج قريباً من 0V."
+                    ]
+                },
+                applications: [
+                    "دوائر استشعار التيار والفصل التلقائي في شواحن البطاريات",
+                    "تكبير إشارات الحساسات التماثلية (الحرارة، الضوء، الوزن)",
+                    "المرشحات الفعالة (Active Filters) ودوائر الصوت البسيطة"
+                ],
+                failureCauses: [
+                    "تطبيق جهد مرتفع على المداخل يفوق جهد التغذية Vcc.",
+                    "حدوث قصر على أطراف الخرج (Pin 1 أو 7) لفترة طويلة.",
+                    "تلف مقاومة استشعار التيار (Shunt) مما يمرر جهداً عالياً لمداخل الآيسي."
+                ],
+                equivalents: ["LM358N", "LM358P", "RC4558", "TL072 (للتطبيقات الصوتية عالية الدقة)"]
+            },
+            {
+                id: "TLP250",
+                partNumber: "TLP250",
+                name: "قائد بوابة معزول ضوئياً (Optically Isolated IGBT/MOSFET Gate Driver)",
+                category: "OPTO",
+                categoryLabel: "فوتوكبلر / عزل",
+                packageType: "DIP-8",
+                pinCount: 8,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "آيسي قيادة بوابات معزول ضوئياً بقدرة تيار خرج ±1.5A، يُستخدم لقيادة ترانزستورات IGBT والموسفت في الانفرترات وماكينات اللحام.",
+                specs: {
+                    voltage: "تغذية الخرج 10V إلى 35V — جهد عزل 2500Vrms",
+                    current: "تيار ذروة الخرج ±1.5A",
+                    power: "تيار الدخل الموصى به 7mA إلى 10mA",
+                    frequency: "تردد تبديل حتى 25kHz - 50kHz",
+                    temp: "-20°C إلى 85°C"
+                },
+                pins: [
+                    { num: 1, name: "NC", desc: "غير متصل (No Connection)." },
+                    { num: 2, name: "Anode (+)", desc: "مصعد الدايود الضوئي الداخلي (إشارة التحكم PWM)." },
+                    { num: 3, name: "Cathode (-)", desc: "مهبط الدايود الضوئي الداخلي." },
+                    { num: 4, name: "NC", desc: "غير متصل (No Connection)." },
+                    { num: 5, name: "GND", desc: "أرضي دائرة القيادة (يتصل بباعث IGBT أو منبع الموسفت)." },
+                    { num: 6, name: "VO (Output)", desc: "مخرج النبضة إلى بوابة IGBT أو MOSFET عبر مقاومة بوابة." },
+                    { num: 7, name: "VO (Output)", desc: "مخرج النبضة (متصل داخلياً بالطرف 6)." },
+                    { num: 8, name: "VCC", desc: "تغذية دائرة القيادة المعزولة (+15V إلى +20V)." }
+                ],
+                workingPrinciple: "يجمع TLP250 بين العزل الضوئي عالي السرعة ومرحلة تضخيم دفع-سحب (Totem-Pole) قادرة على شحن وتفريغ سعة بوابة ترانزستورات IGBT الكبيرة بسرعة فائقة، مما يمنع تداخل الجهود العالية مع لوحة التحكم الرئيسية.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود والأوم",
+                    steps: [
+                        "قس الدايود الضوئي بين الطرف 2 (أحمر) والطرف 3 (أسود): يجب أن يعطي قراءة حوالي 1.2V إلى 1.6V و OL عند العكس.",
+                        "قس بين الطرف 8 (VCC) والطرف 5 (GND) للتأكد من عدم وجود قصر.",
+                        "قس بين الخرج (Pin 6-7) وبين كل من Pin 8 و Pin 5 للتأكد من سلامة ترانزستورات الخرج."
+                    ],
+                    healthyReading: "دايود سليم بين 2 و 3، وعدم وجود قصر بين 8 و 5 أو على الخرج 6-7.",
+                    faultyReading: "احتراق الدايود (OL في الاتجاهين بين 2 و 3) أو قصر على الخرج 6-7 (يحدث غالباً عند انفجار IGBT)."
+                },
+                hotTesting: {
+                    tool: "الأوسيلوسكوب والأفوميتر",
+                    safety: "خطر صعق كهربائي! في دوائر Half-Bridge / Full-Bridge يكون الطرف 5 عائماً على جهد يصل لـ 310V DC. استخدم مسبار أوسيلوسكوب تفاضلي أو افصل تغذية القدرة الرئيسية (310V) أثناء فحص النبضات.",
+                    steps: [
+                        "افصل الجهد العالي 310V عن ترانزستورات IGBT وأبقِ تغذية الـ 15V فقط.",
+                        "تأكد من وجود 15V - 18V بين الطرف 8 (+) والطرف 5 (-).",
+                        "افحص الخرج على الطرف 6-7 بالأوسيلوسكوب لمشاهدة موجة PWM مربعة نظيفة بنفس سعة جهد التغذية (15V)."
+                    ]
+                },
+                applications: [
+                    "ماكينات اللحام الإلكترونية (Inverter Welding Machines)",
+                    "انفرترات الطاقة الشمسية ومحولات التردد (VFD)",
+                    "أنظمة التحكم في المحركات الصناعية ثلاثية الطور"
+                ],
+                failureCauses: [
+                    "انفجار ترانزستور IGBT أو الموسفت مما يرتد بجهد عالٍ عبر مقاومة البوابة ويحرق خرج TLP250.",
+                    "تلف دايود الزينر أو مقاومة البوابة (Gate Resistor).",
+                    "انخفاض جهد تغذية القيادة عن 10V مما يفعّل دائرة الإغلاق (UVLO)."
+                ],
+                equivalents: ["TLP350 (أسرع وتيار أعلى ±2.5A)", "HCPL-3120", "FOD3120", "A3120"]
+            },
+            {
+                id: "MBR20100CT",
+                partNumber: "MBR20100CT",
+                name: "دايود شوتكي مزدوج عالي التيار (Dual Schottky Barrier Rectifier)",
+                category: "POWER",
+                categoryLabel: "باور ودايود",
+                packageType: "TO-220AB",
+                pinCount: 3,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "دايود شوتكي مزدوج بمشترك كاثود، يتميز بهبوط جهد أمامي منخفض جداً وسرعة استجابة فائقة لتقويم الجهود في مزودات الطاقة.",
+                specs: {
+                    voltage: "جهد عكسي أقصى 100V (Vrrm)",
+                    current: "20A إجمالي (10A لكل دايود)",
+                    power: "هبوط جهد أمامي منخفض (~0.55V - 0.75V)",
+                    frequency: "ترددات عالية جداً (Zero Recovery Time)",
+                    temp: "-65°C إلى 150°C"
+                },
+                pins: [
+                    { num: 1, name: "Anode 1 (A1)", desc: "مصعد الدايود الأول." },
+                    { num: 2, name: "Cathode (K)", desc: "المهبط المشترك (متصل أيضاً بالجسم المعدني الخلفي)." },
+                    { num: 3, name: "Anode 2 (A2)", desc: "مصعد الدايود الثاني." }
+                ],
+                workingPrinciple: "يحتوي الغلاف على دايودين من نوع شوتكي (وصلة معدن-شبه موصل) يشتركان في طرف المهبط (Cathode) الأوسط. بفضل عدم وجود شحنات مخزنة، ينتقل من حالة التوصيل إلى القطع في أجزاء من النانو ثانية، مما يجعله مثالياً لتقويم التيار المتردد عالي التردد الخارج من محولات SMPS.",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود",
+                    steps: [
+                        "ضع المجس الأسود على الطرف الأوسط 2 (Cathode) والمجس الأحمر على الطرف 1 (Anode 1): يجب أن يقرأ هبوط جهد شوتكي المنخفض (0.15V إلى 0.35V).",
+                        "أبقِ المجس الأسود على الطرف 2 وانقل المجس الأحمر إلى الطرف 3 (Anode 2): يجب أن يعطي نفس القراءة المنخفضة تقريباً.",
+                        "اعكس المجسات (الأحمر على الطرف 2 والأسود على 1 ثم 3): يجب أن يعطي قراءة مفتوحة (OL) في الحالتين."
+                    ],
+                    healthyReading: "قراءة منخفضة (0.15V - 0.35V) من الأطراف الجانبية إلى الوسط، و OL في الاتجاه العكسي.",
+                    faultyReading: "صفارة قصر (0.00V) في الاتجاهين لأحد الدايودين أو كليهما (سبب شائع لعدم إقلاع الباور وتوقف الخرج تماماً)."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) والأوسيلوسكوب",
+                    safety: "تأكد من تثبيته جيداً على المشتت الحراري مع عازل السيليكون إذا كان المشتت مؤرضاً.",
+                    steps: [
+                        "قس الجهد المستمر على الطرف الأوسط (Cathode) بالنسبة لأرضي الخرج: ستجد الجهد المقوم (مثل 12V أو 24V).",
+                        "إذا وجدت جهداً متردداً على الخرج أو سخونة مفرطة غير طبيعية، فقد يكون أحد الدايودين الداخليين تالفاً (Open)."
+                    ]
+                },
+                applications: [
+                    "مرحلة تقويم الخرج في مزودات الطاقة (ATX, شواحن اللابتوب، الريسيفر)",
+                    "دوائر الحماية من عكس القطبية والدمج في أنظمة الطاقة الشمسية",
+                    "محولات خفض ورفع الجهد (Buck/Boost Converters)"
+                ],
+                failureCauses: [
+                    "حدوث قصر (Short Circuit) في دائرة الحمل على خط الخرج.",
+                    "جفاف مكثفات تنعيم الخرج مما يزيد التيار النبضي وحرارة الدايود.",
+                    "تجاوز الجهد العكسي لقيمة 100V بسبب تلف دائرة السنابر."
+                ],
+                equivalents: ["MBR20100", "SBL20100CT", "MBR20150CT (جهد أعلى 150V)", "MBR30100CT (تيار أعلى 30A)"]
+            },
+            {
+                id: "ATmega328P",
+                partNumber: "ATmega328P",
+                name: "متحكم دقيق 8-بت (8-bit AVR Microcontroller)",
+                category: "IC",
+                categoryLabel: "دوائر متكاملة IC",
+                packageType: "DIP-28 / TQFP-32",
+                pinCount: 28,
+                source: "قاعدة البيانات المعتمدة",
+                summary: "المتحكم الدقيق الشهير الذي يشكل قلب لوحات Arduino Uno، مزود بذاكرة Flash 32KB ومحولات تماثلية-رقمية ADC.",
+                specs: {
+                    voltage: "1.8V إلى 5.5V DC",
+                    current: "حتى 40mA لكل طرف I/O (200mA إجمالي)",
+                    power: "استهلاك منخفض جداً في وضع السكون",
+                    frequency: "حتى 20MHz (يعمل عادةً عند 16MHz)",
+                    temp: "-40°C إلى 85°C"
+                },
+                pins: [
+                    { num: 1, name: "PC6 (RESET)", desc: "طرف إعادة التشغيل - يُفعّل عند توصيله بالأرضي (Active Low)." },
+                    { num: 2, name: "PD0 (RXD)", desc: "طرف استقبال البيانات التسلسلية UART." },
+                    { num: 3, name: "PD1 (TXD)", desc: "طرف إرسال البيانات التسلسلية UART." },
+                    { num: 7, name: "VCC", desc: "مدخل التغذية الرقمية الموجبة (+5V)." },
+                    { num: 8, name: "GND", desc: "الطرف الأرضي." },
+                    { num: 9, name: "PB6 (XTAL1)", desc: "مدخل الكريستالة الخارجية (16MHz)." },
+                    { num: 10, name: "PB7 (XTAL2)", desc: "مخرج الكريستالة الخارجية." },
+                    { num: 20, name: "AVCC", desc: "تغذية المحول التماثلي الرقمي ADC (تُربط بـ +5V)." }
+                ],
+                workingPrinciple: "يعتمد على معمارية RISC المتقدمة حيث ينفذ معظم التعليمات في نبضة ساعة واحدة. يقوم بقراءة المداخل الرقمية والتماثلية (ADC 10-bit) ومعالجة البرنامج المخزن في ذاكرة Flash لإصدار أوامر التحكم عبر منافذ الإدخال والإخراج أو بروتوكولات الاتصال (UART, SPI, I2C).",
+                coldTesting: {
+                    tool: "الأفوميتر على وضع الدايود والأوم",
+                    steps: [
+                        "قس الممانعة بين VCC (Pin 7) و GND (Pin 8) وكذلك بين AVCC (Pin 20) و GND (Pin 22).",
+                        "افحص عدم وجود قصر بين أطراف الإدخال/الإخراج والأرضي."
+                    ],
+                    healthyReading: "ممانعة مرتفعة (أكثر من 1kΩ) وعدم وجود قصر على خطوط التغذية.",
+                    faultyReading: "قصر (0Ω) بين VCC و GND أو سخونة فورية للشريحة بمجرد توصيل الـ 5V."
+                },
+                hotTesting: {
+                    tool: "الأفوميتر (DC Volt) والأوسيلوسكوب",
+                    safety: "لا توصل أكثر من 5.5V على أي طرف من أطراف المتحكم.",
+                    steps: [
+                        "تأكد من وصول 5.0V بدقة على الطرف 7 (VCC) والطرف 20 (AVCC).",
+                        "قس الجهد على الطرف 1 (RESET): يجب أن يكون 5V (مرتفع) لكي يعمل البرنامج؛ إذا كان 0V فالمتحكم متوقف في حالة Reset.",
+                        "افحص أطراف الكريستالة (Pin 9 و Pin 10) بالأوسيلوسكوب للتأكد من وجود تذبذب 16MHz (أو جهد حوالي 2.5V بالأفوميتر)."
+                    ]
+                },
+                applications: [
+                    "لوحات التطوير Arduino Uno و Arduino Nano",
+                    "أنظمة الأتمتة المنزلية والروبوتات",
+                    "لوحات التحكم الذكية في الأجهزة الصناعية والطبية"
+                ],
+                failureCauses: [
+                    "توصيل جهد أعلى من 5.5V (مثل 12V) بالخطأ على أحد الأطراف أو خط التغذية.",
+                    "سحب تيار كبير مباشرة من أطراف I/O لتشغيل محرك أو ريليه بدون ترانزستور عزل.",
+                    "عكس قطبية التغذية."
+                ],
+                equivalents: ["ATmega328P-PU (DIP)", "ATmega328PB", "ATmega168P (نصف الذاكرة)"]
+            }
+        ];
+
+        // =========================================================================
+        // 2. إدارة حالة التطبيق (State Management) والتبويبات
+        // =========================================================================
+        const tabsList = [
+            { id: 'overview', label: 'البيانات والأطراف', icon: 'fa-microchip' },
+            { id: 'working', label: 'طريقة العمل', icon: 'fa-gears' },
+            { id: 'cold', label: 'الفحص البارد', icon: 'fa-snowflake' },
+            { id: 'hot', label: 'الفحص الحار', icon: 'fa-bolt' },
+            { id: 'apps', label: 'الاستخدامات', icon: 'fa-plug-circle-bolt' },
+            { id: 'failures', label: 'أسباب التلف والبدائل', icon: 'fa-triangle-exclamation' },
+            { id: 'quiz', label: 'اختبر فهمك', icon: 'fa-graduation-cap' }
+        ];
+
+        let selectedPartId = partsDatabase[0].id;
+        let currentCategory = 'ALL';
+        let activeTab = 'overview';
+        let selectedPinIndex = 0;
+        let favorites = JSON.parse(localStorage.getItem('electrosheet_favs') || '[]');
+        let compareList = [];
+        let quizState = { answered: false, selectedOption: null, isCorrect: false };
+        let deferredInstallPrompt = null;
+
+        // متغيرات التتبع للسحب باللمس (Touch Swipe Gestures)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchEndX = 0;
+        let touchEndY = 0;
+
+        // =========================================================================
+        // 3. التهيئة الأولية وتجهيز PWA عند تحميل الصفحة
+        // =========================================================================
+        window.onload = function() {
+            initPWAFeatures();
+            updateBadges();
+            renderPartsList();
+            renderPartDetails(selectedPartId);
+            setupSwipeNavigation();
+        };
+
+        // دالة مساعدة للتمرير الأفقي السلس عبر الأزرار الجانبية
+        function scrollElementHorizontally(elementId, offset) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.scrollBy({ left: offset, behavior: 'smooth' });
+            }
+        }
+
+        // إعداد إيماءات السحب باللمس (Swipe Left / Right) للتنقل السلس بين التبويبات والقطع
+        function setupSwipeNavigation() {
+            const detailContainer = document.getElementById('detailPanelContainer');
+            if (!detailContainer) return;
+
+            detailContainer.addEventListener('touchstart', function(e) {
+                // تجاهل السحب إذا بدأ داخل عنصر قابل للتمرير الأفقي ذاتياً (مثل شريط التبويبات أو مخطط SVG كبير)
+                if (e.target.closest('.horizontal-scroller')) {
+                    touchStartX = null;
+                    return;
+                }
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            detailContainer.addEventListener('touchend', function(e) {
+                if (touchStartX === null) return;
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleCardSwipeGesture();
+                touchStartX = null;
+            }, { passive: true });
+        }
+
+        function handleCardSwipeGesture() {
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+
+            // التأكد أن الحركة أفقية بوضوح وليست تمرير عمودي للصفحة
+            if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.6) {
+                const currentTabIdx = tabsList.findIndex(t => t.id === activeTab);
+                if (deltaX < 0) {
+                    // سحب لليسار -> الانتقال للتبويب التالي
+                    if (currentTabIdx < tabsList.length - 1) {
+                        switchTab(tabsList[currentTabIdx + 1].id);
+                    }
+                } else {
+                    // سحب لليمين -> الانتقال للتبويب السابق
+                    if (currentTabIdx > 0) {
+                        switchTab(tabsList[currentTabIdx - 1].id);
+                    }
+                }
+            }
+        }
+
+        // التنقل إلى القطعة السابقة أو التالية من أزرار التنقل في البطاقة
+        function navigateAdjacentPart(direction) {
+            const filtered = getFilteredParts();
+            if (filtered.length <= 1) return;
+            const currentIndex = filtered.findIndex(p => p.id === selectedPartId);
+            if (currentIndex === -1) {
+                selectPart(filtered[0].id);
+                return;
+            }
+            let nextIndex = currentIndex + direction;
+            if (nextIndex < 0) nextIndex = filtered.length - 1;
+            if (nextIndex >= filtered.length) nextIndex = 0;
+            selectPart(filtered[nextIndex].id);
+        }
+
+        // تهيئة ملف Manifest ديناميكي و Service Worker لدعم التثبيت كتطبيق PWA
+        function initPWAFeatures() {
+            try {
+                const manifestData = {
+                    name: "ElectroSheet PRO - موسوعة القطع الإلكترونية",
+                    short_name: "ElectroSheet PRO",
+                    description: "تطبيق تعليمي تفاعلي لبيانات وفحص القطع الإلكترونية",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#0b1612",
+                    theme_color: "#10b981",
+                    dir: "rtl",
+                    lang: "ar",
+                    icons: [
+                        {
+                            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2310b981'/%3E%3Ctext x='96' y='125' font-size='95' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'%3EIC%3C/text%3E%3C/svg%3E",
+                            sizes: "192x192",
+                            type: "image/svg+xml"
+                        }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                const manifestURL = URL.createObjectURL(manifestBlob);
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = manifestURL;
+                document.head.appendChild(linkEl);
+
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+                        self.addEventListener('install', (e) => self.skipWaiting());
+                        self.addEventListener('activate', (e) => self.clients.claim());
+                        self.addEventListener('fetch', (e) => {});
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('PWA setup notice:', e);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت تطبيق ElectroSheet PRO بنجاح!', 'success');
+        });
+
+        async function handleInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('جاري تثبيت التطبيق على جهازك...', 'success');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                document.getElementById('installGuideModal').classList.remove('hidden');
+            }
+        }
+
+        function closeInstallGuideModal() {
+            document.getElementById('installGuideModal').classList.add('hidden');
+        }
+
+        async function shareAppOrPart() {
+            const currentPart = partsDatabase.find(p => p.id === selectedPartId);
+            const shareTitle = currentPart 
+                ? `ElectroSheet PRO | بيانات وفحص قطعة ${currentPart.partNumber}`
+                : 'ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية';
+            const shareText = currentPart
+                ? `تعرف على المواصفات الفنية ومخطط الأطراف وطرق الفحص البارد والحار لقطعة ${currentPart.partNumber} (${currentPart.name}) عبر تطبيق ElectroSheet PRO:`
+                : 'استكشف أوراق البيانات الفنية وطرق الفحص البارد والحار للقطع الإلكترونية عبر تطبيق ElectroSheet PRO:';
+            const shareUrl = window.location.href;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    showToast('تمت مشاركة الرابط بنجاح', 'success');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            const textToCopy = `${shareTitle}\n${shareText}\n${shareUrl}`;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = textToCopy;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast('تم نسخ رابط التطبيق وبيانات القطعة للحافظة لمشاركتها!', 'success');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                icon.className = 'fa-solid fa-moon text-slate-700';
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+        }
+
+        function resetHome() {
+            document.getElementById('searchInput').value = '';
+            currentCategory = 'ALL';
+            updateCategoryButtons();
+            renderPartsList();
+            selectPart(partsDatabase[0].id);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-400',
+                error: 'bg-red-600 text-white border-red-400',
+                warning: 'bg-amber-500 text-slate-950 border-amber-300',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-triangle-exclamation',
+                warning: 'fa-bolt',
+                info: 'fa-circle-info'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-bold transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // =========================================================================
+        // 4. البحث والتصفية وتحديث القائمة الجانبية والشريط الأفقي المتجاوب
+        // =========================================================================
+        function filterCategory(cat) {
+            currentCategory = cat;
+            updateCategoryButtons();
+            renderPartsList();
+        }
+
+        function updateCategoryButtons() {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === currentCategory) {
+                    btn.className = 'cat-btn active shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+                }
+            });
+        }
+
+        function handleSearchInput(event) {
+            if (event.key === 'Enter') {
+                const query = document.getElementById('searchInput').value.trim();
+                const exactMatch = partsDatabase.find(p => p.partNumber.toLowerCase() === query.toLowerCase());
+                if (exactMatch) {
+                    selectPart(exactMatch.id);
+                } else if (query.length >= 2) {
+                    const filtered = getFilteredParts();
+                    if (filtered.length === 0) {
+                        triggerExternalFetch();
+                    } else {
+                        selectPart(filtered[0].id);
+                    }
+                }
+            } else {
+                renderPartsList();
+            }
+        }
+
+        function quickSearchAndFetch(partNum) {
+            document.getElementById('searchInput').value = partNum;
+            const existing = partsDatabase.find(p => p.partNumber.toLowerCase() === partNum.toLowerCase());
+            if (existing) {
+                selectPart(existing.id);
+                showToast(`تم عرض ${partNum} من قاعدة البيانات`, 'info');
+            } else {
+                triggerExternalFetch();
+            }
+        }
+
+        function getFilteredParts() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            return partsDatabase.filter(part => {
+                const matchesCat = currentCategory === 'ALL' || part.category === currentCategory;
+                const matchesQuery = !query || 
+                    part.partNumber.toLowerCase().includes(query) ||
+                    part.name.toLowerCase().includes(query) ||
+                    part.summary.toLowerCase().includes(query) ||
+                    part.equivalents.some(eq => eq.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+        }
+
+        function renderPartsList() {
+            const container = document.getElementById('partsListContainer');
+            const mobileCarousel = document.getElementById('mobilePartsCarousel');
+            const filtered = getFilteredParts();
+            
+            document.getElementById('partsCountLabel').textContent = filtered.length;
+            const mobileCountEl = document.getElementById('mobilePartsCountLabel');
+            if (mobileCountEl) mobileCountEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                const query = document.getElementById('searchInput').value.trim();
+                const emptyHTML = `
+                    <div class="p-5 text-center w-full">
+                        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold mb-1">القطعة "${query}" غير موجودة محلياً</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">يمكنك جلب بياناتها الفنية وطرق فحصها فوراً من المكتبة الخارجية الذكية.</p>
+                        <button onclick="triggerExternalFetch()" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                            <span>جلب بيانات "${query}" الآن</span>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML = emptyHTML;
+                if (mobileCarousel) mobileCarousel.innerHTML = emptyHTML;
+                return;
+            }
+
+            // تعبئة القائمة الجانبية (Desktop & Bottom List)
+            container.innerHTML = filtered.map(part => {
+                const isSelected = part.id === selectedPartId;
+                const isExternal = part.source.includes('AI') || part.source.includes('Octopart');
+                return `
+                    <div onclick="selectPart('${part.id}')" class="p-3.5 cursor-pointer transition flex items-start justify-between gap-3 ${isSelected ? 'bg-emerald-500/10 dark:bg-emerald-500/15 border-r-4 border-emerald-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-mono font-extrabold text-sm sm:text-base ${isSelected ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">${part.partNumber}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-md font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${part.packageType}</span>
+                                ${isExternal ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold" title="تم جلبها من المكتبة الخارجية"><i class="fa-solid fa-cloud"></i></span>` : ''}
+                            </div>
+                            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${part.name}</p>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">${part.specs.voltage}</p>
+                        </div>
+                        <div class="text-slate-400 mt-1">
+                            <i class="fa-solid fa-chevron-left text-xs ${isSelected ? 'text-emerald-500' : ''}"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // تعبئة الشريط الأفقي السريع (Carousel) للشاشات الصغيرة والمتوسطة
+            if (mobileCarousel) {
+                mobileCarousel.innerHTML = filtered.map(part => {
+                    const isSelected = part.id === selectedPartId;
+                    return `
+                        <button onclick="selectPart('${part.id}')" data-carousel-part="${part.id}" class="snap-start shrink-0 w-44 text-right p-2.5 rounded-xl border transition flex flex-col justify-between ${isSelected ? 'bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-500/20' : 'bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500/50'}">
+                            <div class="flex items-center justify-between gap-1 w-full mb-1">
+                                <span class="font-mono font-extrabold text-xs truncate">${part.partNumber}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded font-mono ${isSelected ? 'bg-black/25 text-emerald-100' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}">${part.packageType.split(' ')[0]}</span>
+                            </div>
+                            <p class="text-[11px] font-semibold truncate w-full ${isSelected ? 'text-emerald-50' : 'text-slate-500 dark:text-slate-400'}">${part.name}</p>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function selectPart(id) {
+            selectedPartId = id;
+            selectedPinIndex = 0;
+            quizState = { answered: false, selectedOption: null, isCorrect: false };
+            renderPartsList();
+            renderPartDetails(id);
+
+            // تمرير بطاقة القطعة المختارة في الشريط الأفقي للهواتف لتكون ظاهرة في المنتصف
+            setTimeout(() => {
+                const activeCarouselCard = document.querySelector(`[data-carousel-part="${id}"]`);
+                if (activeCarouselCard) {
+                    activeCarouselCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }, 50);
+        }
+
+        // =========================================================================
+        // 5. التكامل مع Gemini API ومحاكاة الاتصال بالمكتبة الخارجية لجلب أي قطعة
+        // =========================================================================
+        async function triggerExternalFetch() {
+            const rawQuery = document.getElementById('searchInput').value.trim();
+            if (!rawQuery) {
+                showToast('الرجاء كتابة رقم القطعة الإلكترونية أولاً (مثل: UC3842 أو LM317)', 'warning');
+                document.getElementById('searchInput').focus();
+                return;
+            }
+
+            const existing = partsDatabase.find(p => p.partNumber.toLowerCase() === rawQuery.toLowerCase());
+            if (existing) {
+                selectPart(existing.id);
+                showToast(`القطعة ${existing.partNumber} محملة وجاهزة للعرض`, 'info');
+                return;
+            }
+
+            const loadingDiv = document.getElementById('externalLoadingState');
+            const progressBar = document.getElementById('loadingProgressBar');
+            const stepLog = document.getElementById('loadingStepLog');
+            const apiStatusText = document.getElementById('apiStatusText');
+            const fetchBtn = document.getElementById('aiFetchBtn');
+
+            loadingDiv.classList.remove('hidden');
+            fetchBtn.disabled = true;
+            fetchBtn.classList.add('opacity-50');
+            apiStatusText.textContent = 'جاري الجلب من المكتبة...';
+            apiStatusText.className = 'font-mono font-bold text-amber-500';
+
+            progressBar.style.width = '25%';
+            stepLog.textContent = `[GET] https://api.octopart.com/v4/rest/parts/match?mpn=${encodeURIComponent(rawQuery)}`;
+
+            setTimeout(() => {
+                progressBar.style.width = '60%';
+                stepLog.textContent = `[AI-ENGINE] تحليل Datasheet واستخراج مخطط الأطراف ومعايير الفحص البارد والحار...`;
+            }, 900);
+
+            try {
+                const fetchedPart = await fetchPartFromGeminiAPI(rawQuery);
+                progressBar.style.width = '100%';
+                stepLog.textContent = `[200 OK] تم استلام البيانات الهندسية بنجاح!`;
+
+                partsDatabase.unshift(fetchedPart);
+                currentCategory = 'ALL';
+                updateCategoryButtons();
+                selectedPartId = fetchedPart.id;
+                selectedPinIndex = 0;
+                quizState = { answered: false, selectedOption: null, isCorrect: false };
+
+                renderPartsList();
+                renderPartDetails(fetchedPart.id);
+                showToast(`تم جلب بيانات القطعة ${fetchedPart.partNumber} بنجاح!`, 'success');
+            } catch (error) {
+                console.error(error);
+                showToast('حدث خطأ أثناء جلب بيانات القطعة. تأكد من كتابة رقم قطعة صحيح.', 'error');
+            } finally {
+                setTimeout(() => {
+                    loadingDiv.classList.add('hidden');
+                    progressBar.style.width = '10%';
+                }, 400);
+                fetchBtn.disabled = false;
+                fetchBtn.classList.remove('opacity-50');
+                apiStatusText.textContent = 'متصل وجاهز';
+                apiStatusText.className = 'font-mono font-bold text-emerald-600 dark:text-emerald-400';
+            }
+        }
+
+        async function fetchPartFromGeminiAPI(partQuery) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `أنت مهندس إلكترونيات وخبير صيانة متمرس. مهمتك استخراج بيانات Datasheet دقيقة وعملية باللغة العربية للقطعة الإلكترونية المطلوبة، بصيغة JSON صارمة مطابقة للمخطط المحدد.
+            يجب أن تكون المعلومات هندسية حقيقية ودقيقة 100% ومفيدة لفنيي الصيانة والمهندسين (بما في ذلك أرقام الأطراف الحقيقية، الجهود المتوقعة، وقراءات الأفوميتر في الفحص البارد والحار).`;
+
+            const userPrompt = `استخرج بيانات Datasheet الكاملة وطرق الفحص العملي للقطعة الإلكترونية: "${partQuery}".`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            partNumber: { type: "STRING", description: "الرقم القياسي للقطعة بأحرف كبيرة مثل UC3842" },
+                            name: { type: "STRING", description: "الاسم الوظيفي بالعربية مع المصطلح الإنجليزي" },
+                            category: { type: "STRING", enum: ["IC", "MOSFET", "REGULATOR", "OPTO", "POWER"] },
+                            categoryLabel: { type: "STRING", description: "تصنيف عربي مختصر" },
+                            packageType: { type: "STRING", description: "نوع التغليف القياسي مثل DIP-8 أو TO-220 أو SOT-23" },
+                            pinCount: { type: "INTEGER", description: "عدد الأطراف الفعلية (من 2 إلى 16)" },
+                            summary: { type: "STRING", description: "ملخص تعريفي شامل للقطعة في سطرين" },
+                            specs: {
+                                type: "OBJECT",
+                                properties: {
+                                    voltage: { type: "STRING" },
+                                    current: { type: "STRING" },
+                                    power: { type: "STRING" },
+                                    frequency: { type: "STRING" },
+                                    temp: { type: "STRING" }
+                                },
+                                required: ["voltage", "current", "power", "frequency", "temp"]
+                            },
+                            pins: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        num: { type: "INTEGER" },
+                                        name: { type: "STRING" },
+                                        desc: { type: "STRING" }
+                                    },
+                                    required: ["num", "name", "desc"]
+                                }
+                            },
+                            workingPrinciple: { type: "STRING", description: "شرح مفصل لطريقة عمل القطعة داخلياً" },
+                            coldTesting: {
+                                type: "OBJECT",
+                                properties: {
+                                    tool: { type: "STRING" },
+                                    steps: { type: "ARRAY", items: { type: "STRING" } },
+                                    healthyReading: { type: "STRING" },
+                                    faultyReading: { type: "STRING" }
+                                },
+                                required: ["tool", "steps", "healthyReading", "faultyReading"]
+                            },
+                            hotTesting: {
+                                type: "OBJECT",
+                                properties: {
+                                    tool: { type: "STRING" },
+                                    safety: { type: "STRING" },
+                                    steps: { type: "ARRAY", items: { type: "STRING" } }
+                                },
+                                required: ["tool", "safety", "steps"]
+                            },
+                            applications: { type: "ARRAY", items: { type: "STRING" } },
+                            failureCauses: { type: "ARRAY", items: { type: "STRING" } },
+                            equivalents: { type: "ARRAY", items: { type: "STRING" } }
+                        },
+                        required: [
+                            "partNumber", "name", "category", "categoryLabel", "packageType",
+                            "pinCount", "summary", "specs", "pins", "workingPrinciple",
+                            "coldTesting", "hotTesting", "applications", "failureCauses", "equivalents"
+                        ]
+                    }
+                }
+            };
+
+            let delay = 1000;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response from AI");
+                    const parsed = JSON.parse(text);
+                    return {
+                        ...parsed,
+                        id: parsed.partNumber.replace(/[^a-zA-Z0-9_-]/g, '_'),
+                        source: "Octopart + Gemini AI Live"
+                    };
+                } catch (err) {
+                    if (attempt === 2) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // =========================================================================
+        // 6. توليد الرسم الهندسي التفاعلي للأطراف (Interactive Pinout SVG)
+        // =========================================================================
+        function generatePinoutSVG(part) {
+            const pins = part.pins || [];
+            const count = pins.length;
+            const pkg = part.packageType.toUpperCase();
+
+            // إذا كانت القطعة ذات 3 أطراف (مثل TO-220 أو TO-92)
+            if (count === 3 || pkg.includes('TO-220') || pkg.includes('TO-92')) {
+                const p1 = pins[0] || { num: 1, name: 'Pin 1' };
+                const p2 = pins[1] || { num: 2, name: 'Pin 2' };
+                const p3 = pins[2] || { num: 3, name: 'Pin 3' };
+
+                return `
+                <svg viewBox="0 0 360 230" class="w-full min-w-[260px] max-w-sm mx-auto select-none" dir="ltr">
+                    <!-- المشتت المعدني العلوي -->
+                    <rect x="115" y="15" width="130" height="35" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                    <circle cx="180" cy="32" r="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                    <!-- جسم القطعة البلاستيكي -->
+                    <rect x="110" y="45" width="140" height="90" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                    <text x="180" y="85" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-weight="bold" font-size="16">${part.partNumber}</text>
+                    <text x="180" y="108" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="11">${part.packageType}</text>
+                    
+                    <!-- الأطراف الثلاثة التفاعلية -->
+                    ${[p1, p2, p3].map((p, idx) => {
+                        const xPos = 135 + idx * 45;
+                        const isSelected = selectedPinIndex === idx;
+                        return `
+                        <g class="pin-node ${isSelected ? 'active' : ''}" onclick="selectPin(${idx})">
+                            <rect x="${xPos - 6}" y="135" width="12" height="55" rx="2" fill="${isSelected ? '#10b981' : '#cbd5e1'}" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="${xPos}" cy="205" r="13" fill="${isSelected ? '#10b981' : '#1e293b'}" stroke="#10b981" stroke-width="2"/>
+                            <text x="${xPos}" y="209" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-weight="bold" font-size="11">${p.num}</text>
+                            <text x="${xPos}" y="227" text-anchor="middle" fill="${isSelected ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-weight="bold" font-size="10">${p.name.split(' ')[0]}</text>
+                        </g>`;
+                    }).join('')}
+                </svg>`;
+            }
+
+            // للدوائر المتكاملة DIP / SOIC (4 أطراف فأكثر - صفين متقابلين)
+            const half = Math.ceil(count / 2);
+            const svgHeight = Math.max(190, half * 36 + 60);
+            const bodyHeight = half * 36 + 16;
+
+            let leftPinsSVG = '';
+            let rightPinsSVG = '';
+
+            for (let i = 0; i < half; i++) {
+                const leftPin = pins[i];
+                if (leftPin) {
+                    const y = 45 + i * 36;
+                    const isSel = selectedPinIndex === i;
+                    leftPinsSVG += `
+                    <g class="pin-node ${isSel ? 'active' : ''}" onclick="selectPin(${i})">
+                        <rect x="85" y="${y - 8}" width="35" height="16" rx="3" fill="${isSel ? '#10b981' : '#cbd5e1'}" stroke="#0f172a" stroke-width="1.5"/>
+                        <text x="77" y="${y + 4}" text-anchor="end" fill="${isSel ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-weight="bold" font-size="11">${leftPin.name}</text>
+                        <text x="132" y="${y + 4}" text-anchor="start" fill="${isSel ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-weight="bold" font-size="10">${leftPin.num}</text>
+                    </g>`;
+                }
+
+                const rightIdx = count - 1 - i;
+                const rightPin = pins[rightIdx];
+                if (rightPin && rightIdx >= half) {
+                    const y = 45 + i * 36;
+                    const isSel = selectedPinIndex === rightIdx;
+                    rightPinsSVG += `
+                    <g class="pin-node ${isSel ? 'active' : ''}" onclick="selectPin(${rightIdx})">
+                        <rect x="240" y="${y - 8}" width="35" height="16" rx="3" fill="${isSel ? '#10b981' : '#cbd5e1'}" stroke="#0f172a" stroke-width="1.5"/>
+                        <text x="283" y="${y + 4}" text-anchor="start" fill="${isSel ? '#10b981' : '#94a3b8'}" font-family="JetBrains Mono" font-weight="bold" font-size="11">${rightPin.name}</text>
+                        <text x="228" y="${y + 4}" text-anchor="end" fill="${isSel ? '#10b981' : '#64748b'}" font-family="JetBrains Mono" font-weight="bold" font-size="10">${rightPin.num}</text>
+                    </g>`;
+                }
+            }
+
+            return `
+            <svg viewBox="0 0 360 ${svgHeight}" class="w-full min-w-[280px] max-w-sm mx-auto select-none" dir="ltr">
+                <!-- جسم الشريحة IC -->
+                <rect x="120" y="25" width="120" height="${bodyHeight}" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <!-- ثلمة تحديد البداية Notch -->
+                <path d="M 168 25 A 12 12 0 0 0 192 25" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+                <!-- نقطة الدليل عند الطرف 1 -->
+                <circle cx="135" cy="40" r="4" fill="#10b981"/>
+                <!-- اسم القطعة -->
+                <text x="180" y="${25 + bodyHeight / 2}" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-weight="bold" font-size="14">${part.partNumber}</text>
+                <text x="180" y="${25 + bodyHeight / 2 + 18}" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10">${part.packageType}</text>
+                ${leftPinsSVG}
+                ${rightPinsSVG}
+            </svg>`;
+        }
+
+        function selectPin(index) {
+            selectedPinIndex = index;
+            renderPartDetails(selectedPartId);
+        }
+
+        // =========================================================================
+        // 7. عرض تفاصيل القطعة والتبويبات التفاعلية مع دعم التمرير الأفقي السلس
+        // =========================================================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            renderPartDetails(selectedPartId);
+        }
+
+        function renderPartDetails(partId) {
+            const part = partsDatabase.find(p => p.id === partId);
+            if (!part) return;
+
+            const container = document.getElementById('detailPanelContainer');
+            const isFav = favorites.includes(part.id);
+            const isComp = compareList.includes(part.id);
+            const activePin = part.pins[selectedPinIndex] || part.pins[0];
+
+            container.innerHTML = `
+                <div class="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden w-full">
+                    
+                    <!-- رأس البطاقة (Header) -->
+                    <div class="p-4 sm:p-6 bg-gradient-to-l from-slate-900 via-slate-900 to-emerald-950 text-white border-b border-slate-800">
+                        <div class="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2">
+                                    <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] sm:text-xs font-bold">${part.categoryLabel}</span>
+                                    <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-[11px] sm:text-xs border border-slate-700">${part.packageType}</span>
+                                    <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-mono text-[11px] sm:text-xs border border-cyan-500/30"><i class="fa-solid fa-database ml-1"></i>${part.source}</span>
+                                </div>
+                                <h2 class="text-xl sm:text-3xl font-extrabold font-mono tracking-wide text-white flex items-center gap-2 sm:gap-3 flex-wrap">
+                                    <span>${part.partNumber}</span>
+                                    <button onclick="copyPartNumber('${part.partNumber}')" class="text-xs px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-300 transition" title="نسخ رقم القطعة">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </h2>
+                                <p class="text-xs sm:text-base text-emerald-300 font-semibold mt-1">${part.name}</p>
+                            </div>
+
+                            <!-- أزرار الإجراءات والتنقل بين القطع -->
+                            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                                <button onclick="navigateAdjacentPart(-1)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition" title="القطعة السابقة">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                                <button onclick="navigateAdjacentPart(1)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition" title="القطعة التالية">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onclick="toggleFavorite('${part.id}')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${isFav ? 'bg-amber-500 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-white'}">
+                                    <i class="fa-${isFav ? 'solid' : 'regular'} fa-bookmark"></i>
+                                    <span>${isFav ? 'محفوظة' : 'حفظ'}</span>
+                                </button>
+                                <button onclick="toggleCompare('${part.id}')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${isComp ? 'bg-cyan-500 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-white'}">
+                                    <i class="fa-solid fa-code-compare"></i>
+                                    <span>${isComp ? 'في المقارنة' : 'قارن'}</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="mt-3.5 sm:mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed bg-black/25 p-3 rounded-xl border border-white/10">
+                            ${part.summary}
+                        </p>
+                    </div>
+
+                    <!-- شريط التبويبات التفاعلية مع أزرار تمرير جانبية ومؤشر سحب -->
+                    <div class="bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200/60 dark:border-slate-800/60 md:hidden">
+                            <span class="font-bold flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                                <i class="fa-solid fa-hand-pointer animate-swipe-hint"></i>
+                                <span>مرّر شريط التبويبات أو اسحب البطاقة لليمين واليسار</span>
+                            </span>
+                            <span class="font-mono">${tabsList.findIndex(t => t.id === activeTab) + 1}/${tabsList.length}</span>
+                        </div>
+                        <div class="relative flex items-center px-1.5 pt-2">
+                            <button onclick="scrollElementHorizontally('tabsScrollerBar', 200)" class="shrink-0 w-7 h-9 mb-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-600 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center border border-slate-200 dark:border-slate-700 shadow-sm transition" title="تمرير التبويبات لليمين">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <div id="tabsScrollerBar" class="flex overflow-x-auto horizontal-scroller px-1.5 gap-1.5 flex-1">
+                                ${tabsList.map(t => `
+                                    <button onclick="switchTab('${t.id}')" data-tab-btn="${t.id}" class="shrink-0 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-t-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 transition border-b-2 ${activeTab === t.id ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 border-emerald-500 shadow-sm' : 'text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-800 dark:hover:text-slate-200'}">
+                                        <i class="fa-solid ${t.icon}"></i>
+                                        <span>${t.label}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <button onclick="scrollElementHorizontally('tabsScrollerBar', -200)" class="shrink-0 w-7 h-9 mb-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-600 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center border border-slate-200 dark:border-slate-700 shadow-sm transition" title="تمرير التبويبات لليسار">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- محتوى التبويب النشط -->
+                    <div class="p-4 sm:p-6">
+                        ${renderTabContent(part, activePin)}
+                    </div>
+                </div>
+            `;
+
+            // تمرير زر التبويب النشط في شريط التبويبات ليكون ظاهراً بوضوح
+            setTimeout(() => {
+                const activeTabBtn = document.querySelector(`[data-tab-btn="${activeTab}"]`);
+                if (activeTabBtn) {
+                    activeTabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }, 30);
+        }
+
+        function renderTabContent(part, activePin) {
+            // 1. تبويب البيانات الفنية ومخطط الأطراف التفاعلي
+            if (activeTab === 'overview') {
+                return `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
+                    <!-- مخطط الأطراف SVG مع دعم التمرير الأفقي عند الحاجة -->
+                    <div class="md:col-span-6 bg-slate-50 dark:bg-slate-950 rounded-2xl p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-diagram-project text-emerald-500 ml-1"></i>مخطط الأطراف التفاعلي (Pinout)</span>
+                            <span class="text-[11px] text-slate-400">انقر على أي طرف</span>
+                        </div>
+                        <div class="overflow-x-auto horizontal-scroller pb-2">
+                            ${generatePinoutSVG(part)}
+                        </div>
+                        
+                        <!-- صندوق شرح الطرف المختار -->
+                        <div class="mt-2.5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-mono font-extrabold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400">Pin ${activePin.num}: ${activePin.name}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">الطرف المحدد</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${activePin.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- المواصفات الكهربائية وجدول الأطراف -->
+                    <div class="md:col-span-6 space-y-5">
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold mb-3 flex items-center gap-2 text-slate-800 dark:text-white">
+                                <i class="fa-solid fa-sliders text-emerald-500"></i>
+                                <span>الحدود والمواصفات الكهربائية (Electrical Specs)</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                                    <span class="text-[11px] text-slate-400 block">الجهد الكهربائي</span>
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-slate-800 dark:text-slate-100">${part.specs.voltage}</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                                    <span class="text-[11px] text-slate-400 block">التيار الأقصى</span>
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-slate-800 dark:text-slate-100">${part.specs.current}</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                                    <span class="text-[11px] text-slate-400 block">القدرة / الخصائص</span>
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-slate-800 dark:text-slate-100">${part.specs.power}</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                                    <span class="text-[11px] text-slate-400 block">التردد / الاستجابة</span>
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-slate-800 dark:text-slate-100">${part.specs.frequency}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- قائمة سريعة بجميع الأطراف -->
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold mb-2 flex items-center gap-2 text-slate-800 dark:text-white">
+                                <i class="fa-solid fa-list-ol text-cyan-500"></i>
+                                <span>دليل الأطراف الكامل</span>
+                            </h3>
+                            <div class="max-h-56 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
+                                ${part.pins.map((p, idx) => `
+                                    <div onclick="selectPin(${idx})" class="p-2.5 text-xs flex items-start gap-2.5 cursor-pointer transition ${selectedPinIndex === idx ? 'bg-emerald-500/10 font-bold' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+                                        <span class="w-6 h-6 shrink-0 rounded-md bg-slate-200 dark:bg-slate-800 font-mono font-bold flex items-center justify-center text-emerald-600 dark:text-emerald-400">${p.num}</span>
+                                        <div>
+                                            <span class="font-mono font-bold text-slate-900 dark:text-white">${p.name}:</span>
+                                            <span class="text-slate-600 dark:text-slate-300 mr-1">${p.desc}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // 2. تبويب طريقة عمل القطعة
+            if (activeTab === 'working') {
+                return `
+                <div class="space-y-5">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/30 dark:from-slate-800/60 dark:to-emerald-950/20 border border-slate-200 dark:border-slate-700/80">
+                        <h3 class="text-sm sm:text-base font-extrabold mb-3 flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>آلية العمل الداخلية (Working Principle)</span>
+                        </h3>
+                        <p class="text-xs sm:text-base leading-7 sm:leading-8 text-slate-700 dark:text-slate-200">
+                            ${part.workingPrinciple}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase mb-1">نوع التغليف القياسي</h4>
+                            <p class="text-sm font-mono font-bold text-slate-800 dark:text-white">${part.packageType} (${part.pinCount} أطراف)</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase mb-1">ملاحظات حرارية وتشغيلية</h4>
+                            <p class="text-sm font-bold text-slate-800 dark:text-white">${part.specs.temp}</p>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // 3. تبويب الفحص البارد (Cold Testing)
+            if (activeTab === 'cold') {
+                return `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-cyan-500/20 text-cyan-500 flex items-center justify-center text-base sm:text-lg">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-xs sm:text-base text-cyan-700 dark:text-cyan-300">الفحص البارد (بدون تغذية كهربائية)</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">الأداة المطلوبة: <strong>${part.coldTesting.tool}</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خطوات الفحص -->
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white">خطوات القياس العملية:</h4>
+                        ${part.coldTesting.steps.map((step, i) => `
+                            <div class="flex items-start gap-3 p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+                                <span class="w-6 h-6 shrink-0 rounded-full bg-cyan-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+                                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${step}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- مقارنة القراءات السليمة والتالفة -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                            <h5 class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>مؤشر القطعة السليمة (Healthy)</span>
+                            </h5>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${part.coldTesting.healthyReading}</p>
+                        </div>
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-red-500/10 border border-red-500/30">
+                            <h5 class="text-xs font-extrabold text-red-600 dark:text-red-400 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                <span>مؤشر القطعة التالفة (Faulty)</span>
+                            </h5>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${part.coldTesting.faultyReading}</p>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // 4. تبويب الفحص الحار (Hot Testing)
+            if (activeTab === 'hot') {
+                return `
+                <div class="space-y-5">
+                    <!-- تحذير السلامة -->
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-amber-500 text-lg sm:text-xl mt-0.5 shrink-0"></i>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-300">تنبيه السلامة الهندسية أثناء الفحص الحار:</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1">${part.hotTesting.safety}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-wave-square text-emerald-500"></i>
+                        <span>أجهزة القياس المستخدمة: <strong class="text-slate-800 dark:text-white">${part.hotTesting.tool}</strong></span>
+                    </div>
+
+                    <!-- خطوات الفحص تحت الجهد -->
+                    <div class="space-y-2.5 sm:space-y-3">
+                        ${part.hotTesting.steps.map((step, i) => `
+                            <div class="flex items-start gap-3 p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+                                <span class="w-6 h-6 shrink-0 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center justify-center mt-0.5">${i + 1}</span>
+                                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${step}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // 5. تبويب الاستخدامات والأجهزة
+            if (activeTab === 'apps') {
+                return `
+                <div>
+                    <h3 class="text-sm sm:text-base font-extrabold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                        <i class="fa-solid fa-plug-circle-bolt text-emerald-500"></i>
+                        <span>الدوائر الإلكترونية والأجهزة التي تُستخدم فيها القطعة</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${part.applications.map(app => `
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex items-center gap-3">
+                                <div class="w-9 h-9 shrink-0 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">${app}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // 6. تبويب أسباب التلف والبدائل
+            if (activeTab === 'failures') {
+                return `
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold mb-3 flex items-center gap-2 text-red-500">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>أبرز أسباب تلف القطعة واحتراقها</span>
+                        </h3>
+                        <div class="space-y-2.5">
+                            ${part.failureCauses.map(cause => `
+                                <div class="p-3 sm:p-3.5 rounded-xl bg-red-500/5 border border-red-500/20 flex items-start gap-2.5">
+                                    <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1 text-xs shrink-0"></i>
+                                    <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${cause}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <h3 class="text-sm sm:text-base font-extrabold mb-3 flex items-center gap-2 text-cyan-500">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>البدائل المكافئة (Equivalents / Replacements)</span>
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${part.equivalents.map(eq => `
+                                <span onclick="quickSearchAndFetch('${eq.split(' ')[0]}')" class="cursor-pointer px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-mono text-xs sm:text-sm font-bold transition">
+                                    ${eq}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // 7. تبويب الاختبار التفاعلي السريع (Quiz)
+            if (activeTab === 'quiz') {
+                return renderQuizSection(part);
+            }
+        }
+
+        // =========================================================================
+        // 8. الاختبار التفاعلي السريع لكل قطعة
+        // =========================================================================
+        function renderQuizSection(part) {
+            const questionData = generateQuizForPart(part);
+            return `
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-2 text-emerald-500 text-xs font-extrabold mb-2">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>اختبار تطبيقي سريع على قطعة ${part.partNumber}</span>
+                </div>
+                <h4 class="text-xs sm:text-base font-bold text-slate-900 dark:text-white mb-4 leading-relaxed">
+                    ${questionData.question}
+                </h4>
+                <div class="space-y-2.5">
+                    ${questionData.options.map((opt, idx) => {
+                        let btnClass = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-500';
+                        if (quizState.answered) {
+                            if (idx === questionData.correctIndex) {
+                                btnClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold';
+                            } else if (idx === quizState.selectedOption) {
+                                btnClass = 'bg-red-500/20 border-red-500 text-red-700 dark:text-red-300';
+                            }
+                        }
+                        return `
+                        <button onclick="answerQuiz(${idx}, ${questionData.correctIndex})" class="w-full text-right p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 ${btnClass}">
+                            <span>${opt}</span>
+                            ${quizState.answered && idx === questionData.correctIndex ? '<i class="fa-solid fa-circle-check text-emerald-500 shrink-0"></i>' : ''}
+                            ${quizState.answered && idx === quizState.selectedOption && idx !== questionData.correctIndex ? '<i class="fa-solid fa-circle-xmark text-red-500 shrink-0"></i>' : ''}
+                        </button>`;
+                    }).join('')}
+                </div>
+                ${quizState.answered ? `
+                    <div class="mt-4 p-3.5 rounded-xl ${quizState.isCorrect ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'} text-xs sm:text-sm font-semibold">
+                        ${quizState.isCorrect ? 'إجابة صحيحة وممتازة! ' : 'إجابة غير دقيقة. '} ${questionData.explanation}
+                    </div>
+                ` : ''}
+            </div>`;
+        }
+
+        function generateQuizForPart(part) {
+            const p1 = part.pins[0];
+            return {
+                question: `أثناء قيامك بالصيانة العملية لقطعة (${part.partNumber}) ذات تغليف (${part.packageType})، ما هي وظيفة الطرف رقم ${p1.num} (${p1.name}) وما هو المؤشر الأهم لسلامتها؟`,
+                options: [
+                    `وظيفته: ${p1.desc} — وتكون سليمة عند مطابقة قراءة الفحص البارد: (${part.coldTesting.healthyReading})`,
+                    `يعمل دائماً كمدخل تيار متردد 220V مباشر دون الحاجة لأي عناصر حماية`,
+                    `عند فحص القطعة على وضع الدايود يجب أن تعطي صفارة مستمرة (0Ω) بين جميع أطرافها`
+                ],
+                correctIndex: 0,
+                explanation: `الطرف ${p1.num} (${p1.name}) وظيفته الأساسية: ${p1.desc}`
+            };
+        }
+
+        function answerQuiz(selectedIdx, correctIdx) {
+            quizState = {
+                answered: true,
+                selectedOption: selectedIdx,
+                isCorrect: selectedIdx === correctIdx
+            };
+            renderPartDetails(selectedPartId);
+        }
+
+        // =========================================================================
+        // 9. المفضلة، المقارنة، والنسخ للحافظة
+        // =========================================================================
+        function copyPartNumber(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ رقم القطعة ${text} إلى الحافظة`, 'success');
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(item => item !== id);
+                showToast('تمت الإزالة من المفضلة', 'info');
+            } else {
+                favorites.push(id);
+                showToast('تم حفظ القطعة في المفضلة', 'success');
+            }
+            localStorage.setItem('electrosheet_favs', JSON.stringify(favorites));
+            updateBadges();
+            renderPartDetails(id);
+        }
+
+        function toggleCompare(id) {
+            if (compareList.includes(id)) {
+                compareList = compareList.filter(item => item !== id);
+                showToast('تمت الإزالة من قائمة المقارنة', 'info');
+            } else {
+                if (compareList.length >= 3) {
+                    showToast('يمكنك مقارنة 3 قطع كحد أقصى في نفس الوقت', 'warning');
+                    return;
+                }
+                compareList.push(id);
+                showToast('تمت الإضافة إلى المقارنة', 'success');
+            }
+            updateBadges();
+            renderPartDetails(id);
+        }
+
+        function updateBadges() {
+            document.getElementById('favCountBadge').textContent = favorites.length;
+            document.getElementById('compareCountBadge').textContent = compareList.length;
+        }
+
+        function openFavoritesModal() {
+            const modal = document.getElementById('favoritesModal');
+            const body = document.getElementById('favoritesListBody');
+            modal.classList.remove('hidden');
+
+            const favParts = partsDatabase.filter(p => favorites.includes(p.id));
+            if (favParts.length === 0) {
+                body.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">لا توجد قطع محفوظة في المفضلة حالياً.</p>`;
+                return;
+            }
+            body.innerHTML = favParts.map(p => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2">
+                    <div onclick="selectPart('${p.id}'); closeFavoritesModal();" class="cursor-pointer min-w-0 flex-1">
+                        <span class="font-mono font-bold text-emerald-500">${p.partNumber}</span>
+                        <span class="text-xs text-slate-600 dark:text-slate-300 block truncate">${p.name}</span>
+                    </div>
+                    <button onclick="toggleFavorite('${p.id}'); openFavoritesModal();" class="text-red-500 hover:bg-red-500/10 p-2 rounded-lg text-xs shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function closeFavoritesModal() {
+            document.getElementById('favoritesModal').classList.add('hidden');
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById('compareModal');
+            const body = document.getElementById('compareBody');
+            modal.classList.remove('hidden');
+
+            const items = partsDatabase.filter(p => compareList.includes(p.id));
+            if (items.length === 0) {
+                body.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">أضف قطعتين أو أكثر باستخدام زر "قارن" لعرض جدول المقارنة الهندسي.</p>`;
+                return;
+            }
+
+            body.innerHTML = `
+                <table class="w-full min-w-[540px] text-right text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                            <th class="p-3 font-bold text-slate-500 sticky right-0 bg-slate-100 dark:bg-slate-800 z-10">المعيار الهندسي</th>
+                            ${items.map(p => `<th class="p-3 font-mono font-extrabold text-emerald-500 text-sm sm:text-base">${p.partNumber}</th>`).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tr>
+                            <td class="p-3 font-bold sticky right-0 bg-white dark:bg-slate-900 z-10">الوظيفة</td>
+                            ${items.map(p => `<td class="p-3">${p.name}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold sticky right-0 bg-white dark:bg-slate-900 z-10">التغليف (Package)</td>
+                            ${items.map(p => `<td class="p-3 font-mono">${p.packageType}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold sticky right-0 bg-white dark:bg-slate-900 z-10">الجهد الأقصى</td>
+                            ${items.map(p => `<td class="p-3 font-mono">${p.specs.voltage}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold sticky right-0 bg-white dark:bg-slate-900 z-10">التيار الأقصى</td>
+                            ${items.map(p => `<td class="p-3 font-mono">${p.specs.current}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold sticky right-0 bg-white dark:bg-slate-900 z-10">قراءة الفحص البارد السليمة</td>
+                            ${items.map(p => `<td class="p-3 text-xs">${p.coldTesting.healthyReading}</td>`).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').classList.add('hidden');
+        }
+
+        function clearCompare() {
+            compareList = [];
+            updateBadges();
+            openCompareModal();
+            renderPartDetails(selectedPartId);
+        }
+    </script>
+</body>
+</html>
