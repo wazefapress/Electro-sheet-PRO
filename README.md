@@ -22,13 +22,14 @@ https://wazefapress.github.io/Electro-sheet-PRO/
 * **البنية والواجهة:** `HTML5` (مع دعم كامل للغة العربية واتجاه `RTL`) و `CSS3` (تصميم متجاوب، خلفية تحاكي لوحات `PCB`، وإيماءات سحب باللمس).
 * **التنسيق والشبكات:** `Tailwind CSS` عبر CDN مع تخصيص الخطوط والألوان والوضع الليلي (`darkMode: 'class'`).
 * **البرمجة والتفاعل:** `Vanilla JavaScript (ES6+)` لإدارة الحالة، البحث والتصفية، توليد رسوم `SVG` التفاعلية، إدارة المفضلة والمقارنة والاختبارات، والمشاركة، وتثبيت `PWA`.
-* **الذكاء الاصطناعي والبيانات:** تكامل مع **Gemini API** (`gemini-3-flash-preview`) بصيغة `JSON` منظمة وفق `JSON Schema`، إلى جانب قاعدة بيانات مدمجة تضم قطعاً شائعة مثل `NE555` و `IRF540N` و `L7805CV` و `PC817` و `TL431` و `VIPer22A` و `LM358` و `TLP250` و `MBR20100CT` و `ATmega328P`.
+* **البيانات:** تكامل مع ** (`gemini-3-flash-preview`) بصيغة `JSON` منظمة وفق `JSON Schema`، إلى جانب قاعدة بيانات مدمجة تضم قطعاً شائعة مثل `NE555` و `IRF540N` و `L7805CV` و `PC817` و `TL431` و `VIPer22A` و `LM358` و `TLP250` و `MBR20100CT` و `ATmega328P`.
 * **الخطوط والأيقونات:** خطوط **Cairo** و **JetBrains Mono** من Google Fonts، وأيقونات **Font Awesome** و **Bootstrap Icons**.
 
 ### 🚀 التشغيل والنشر على GitHub Pages
 1. ارفع ملف `index.html` إلى مستودع على **GitHub**.
 2. فعّل **GitHub Pages** من `Settings > Pages` واختر الفرع الرئيسي.
-3. أضف مفتاح `API Key` الخاص بك في دالة `fetchPartFromGeminiAPI` داخل `index.html` لتفعيل الجلب الحي للقطع الجديدة عبر **Gemini API**.
+3. أضف ملف قاعدة بيانات القطع `json` الخاص بك في دالة `fetchPartFrom ` داخل `index.html` لتفعيل الجلب الحي للقطع الجديدة.غير المضافة ال. التطبيق العملي 50 قطعة.
+4. القطع المضافة لملف json اكثر من 200 قطعة.
 
 ### 👨‍💻 المطور
 تطوير وتصميم: **هيثم زيدان (Haytham Zeidan)** — [github.com/wazefapress](https://github.com/wazefapress)
@@ -57,7 +58,7 @@ https://wazefapress.github.io/Electro-sheet-PRO/
 ### 🚀 Deployment on GitHub Pages
 1. Fork or upload `index.html` to a **GitHub** repository.
 2. Enable **GitHub Pages** under `Settings > Pages` and select your main branch.
-3. To enable live external part generation via **Gemini API**, add your `API Key` inside `fetchPartFromGeminiAPI` in `index.html`.
+3. To enable live external part generation database, add your `json`file inside `fetchPartFrom` in `index.html`.other than parts inside the app the 50 parts. parts on json file more than 200.
 
 ### 👨‍💻 Author
 Developed and designed by **Haytham Zeidan** — [github.com/wazefapress](https://github.com/wazefapress)
