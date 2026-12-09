@@ -3793,110 +3793,80 @@
         }
 
         async function fetchPartFromGeminiAPI(partQuery) {
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    // إعدادات مستودع GitHub الخارجي (غيّرها إلى مستودعك وملف الـ JSON الخاص بك)
+    const GITHUB_USER = "wazefapress";
+    const GITHUB_REPO = "Electro-sheet-PRO";
+    const GITHUB_BRANCH = "main";
+    const GITHUB_FILE_PATH = "parts-database.json"; // ملف JSON يحتوي على مصفوفة قطع أو كائنات مفهرسة برقم القطعة
 
-            const systemPrompt = `أنت مهندس إلكترونيات وخبير صيانة متمرس. مهمتك استخراج بيانات Datasheet دقيقة وعملية باللغة العربية للقطعة الإلكترونية المطلوبة، بصيغة JSON صارمة مطابقة للمخطط المحدد.
-            يجب أن تكون المعلومات هندسية حقيقية ودقيقة 100% ومفيدة لفنيي الصيانة والمهندسين (بما في ذلك أرقام الأطراف الحقيقية، الجهود المتوقعة، وقراءات الأفوميتر في الفحص البارد والحار).`;
+    const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}?t=${Date.now()}`;
 
-            const userPrompt = `استخرج بيانات Datasheet الكاملة وطرق الفحص العملي للقطعة الإلكترونية: "${partQuery}".`;
+    const response = await fetch(rawUrl);
+    if (!response.ok) {
+        throw new Error(`تعذر الوصول إلى ملف GitHub (HTTP ${response.status})`);
+    }
 
-            const payload = {
-                contents: [{ parts: [{ text: userPrompt }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            partNumber: { type: "STRING", description: "الرقم القياسي للقطعة بأحرف كبيرة مثل UC3842" },
-                            name: { type: "STRING", description: "الاسم الوظيفي بالعربية مع المصطلح الإنجليزي" },
-                            category: { type: "STRING", enum: ["IC", "MOSFET", "REGULATOR", "OPTO", "POWER"] },
-                            categoryLabel: { type: "STRING", description: "تصنيف عربي مختصر" },
-                            packageType: { type: "STRING", description: "نوع التغليف القياسي مثل DIP-8 أو TO-220 أو SOT-23" },
-                            pinCount: { type: "INTEGER", description: "عدد الأطراف الفعلية (من 2 إلى 16)" },
-                            summary: { type: "STRING", description: "ملخص تعريفي شامل للقطعة في سطرين" },
-                            specs: {
-                                type: "OBJECT",
-                                properties: {
-                                    voltage: { type: "STRING" },
-                                    current: { type: "STRING" },
-                                    power: { type: "STRING" },
-                                    frequency: { type: "STRING" },
-                                    temp: { type: "STRING" }
-                                },
-                                required: ["voltage", "current", "power", "frequency", "temp"]
-                            },
-                            pins: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        num: { type: "INTEGER" },
-                                        name: { type: "STRING" },
-                                        desc: { type: "STRING" }
-                                    },
-                                    required: ["num", "name", "desc"]
-                                }
-                            },
-                            workingPrinciple: { type: "STRING", description: "شرح مفصل لطريقة عمل القطعة داخلياً" },
-                            coldTesting: {
-                                type: "OBJECT",
-                                properties: {
-                                    tool: { type: "STRING" },
-                                    steps: { type: "ARRAY", items: { type: "STRING" } },
-                                    healthyReading: { type: "STRING" },
-                                    faultyReading: { type: "STRING" }
-                                },
-                                required: ["tool", "steps", "healthyReading", "faultyReading"]
-                            },
-                            hotTesting: {
-                                type: "OBJECT",
-                                properties: {
-                                    tool: { type: "STRING" },
-                                    safety: { type: "STRING" },
-                                    steps: { type: "ARRAY", items: { type: "STRING" } }
-                                },
-                                required: ["tool", "safety", "steps"]
-                            },
-                            applications: { type: "ARRAY", items: { type: "STRING" } },
-                            failureCauses: { type: "ARRAY", items: { type: "STRING" } },
-                            equivalents: { type: "ARRAY", items: { type: "STRING" } }
-                        },
-                        required: [
-                            "partNumber", "name", "category", "categoryLabel", "packageType",
-                            "pinCount", "summary", "specs", "pins", "workingPrinciple",
-                            "coldTesting", "hotTesting", "applications", "failureCauses", "equivalents"
-                        ]
-                    }
-                }
-            };
+    const repoData = await response.json();
 
-            let delay = 1000;
-            for (let attempt = 0; attempt < 3; attempt++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    const result = await response.json();
-                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!text) throw new Error("Empty response from AI");
-                    const parsed = JSON.parse(text);
-                    return {
-                        ...parsed,
-                        id: parsed.partNumber.replace(/[^a-zA-Z0-9_-]/g, '_'),
-                        source: "Octopart + Gemini AI Live"
-                    };
-                } catch (err) {
-                    if (attempt === 2) throw err;
-                    await new Promise(r => setTimeout(r, delay));
-                    delay *= 2;
-                }
-            }
-        }
+    // يدعم الملف سواء كان مصفوفة [...] أو كائناً {...} مفهرساً برقم القطعة
+    const list = Array.isArray(repoData)
+        ? repoData
+        : Array.isArray(repoData.parts)
+            ? repoData.parts
+            : Object.values(repoData);
+
+    const normalizedQuery = partQuery.trim().toLowerCase();
+    const matched = list.find(item => {
+        const pn = String(item.partNumber || item.id || "").toLowerCase();
+        const eqs = Array.isArray(item.equivalents)
+            ? item.equivalents.some(eq => String(eq).toLowerCase().includes(normalizedQuery))
+            : false;
+        return pn === normalizedQuery || pn.includes(normalizedQuery) || eqs;
+    });
+
+    if (!matched) {
+        throw new Error(`لم يتم العثور على القطعة "${partQuery}" في مستودع GitHub`);
+    }
+
+    const partNumber = String(matched.partNumber || partQuery).toUpperCase();
+
+    return {
+        id: matched.id || partNumber.replace(/[^a-zA-Z0-9_-]/g, "_"),
+        partNumber,
+        name: matched.name || `مكون إلكتروني ${partNumber}`,
+        category: matched.category || "IC",
+        categoryLabel: matched.categoryLabel || "دوائر متكاملة IC",
+        packageType: matched.packageType || "DIP-8",
+        pinCount: matched.pinCount || (Array.isArray(matched.pins) ? matched.pins.length : 0),
+        source: `GitHub (${GITHUB_USER}/${GITHUB_REPO})`,
+        summary: matched.summary || "",
+        specs: {
+            voltage: matched.specs?.voltage || "غير محدد",
+            current: matched.specs?.current || "غير محدد",
+            power: matched.specs?.power || "غير محدد",
+            frequency: matched.specs?.frequency || "غير محدد",
+            temp: matched.specs?.temp || "غير محدد"
+        },
+        pins: Array.isArray(matched.pins) && matched.pins.length
+            ? matched.pins
+            : [{ num: 1, name: "PIN 1", desc: "راجع ورقة البيانات الفنية في مستودع GitHub." }],
+        workingPrinciple: matched.workingPrinciple || "",
+        coldTesting: {
+            tool: matched.coldTesting?.tool || "الأفوميتر الرقمي على وضع الدايود (Diode Mode)",
+            steps: Array.isArray(matched.coldTesting?.steps) ? matched.coldTesting.steps : [],
+            healthyReading: matched.coldTesting?.healthyReading || "عدم وجود قصر صفري (0Ω).",
+            faultyReading: matched.coldTesting?.faultyReading || "قصر أو انقطاع كامل."
+        },
+        hotTesting: {
+            tool: matched.hotTesting?.tool || "الأفوميتر الرقمي (DC Volt)",
+            safety: matched.hotTesting?.safety || "تأكد من فصل الجهد العالي واتباع معايير السلامة.",
+            steps: Array.isArray(matched.hotTesting?.steps) ? matched.hotTesting.steps : []
+        },
+        applications: Array.isArray(matched.applications) ? matched.applications : [],
+        failureCauses: Array.isArray(matched.failureCauses) ? matched.failureCauses : [],
+        equivalents: Array.isArray(matched.equivalents) ? matched.equivalents : []
+    };
+}
 
         // =========================================================================
         // 6. توليد الرسم الهندسي التفاعلي للأطراف (Interactive Pinout SVG)
