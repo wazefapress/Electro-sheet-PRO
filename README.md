@@ -1,5 +1,6 @@
 # ⚡ ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية
 ## Interactive Electronic Component Datasheet & Testing Encyclopedia
+![License](https://img.shields.io/github/license/wazefapress/Electro-sheet-PRO?style=for-the-badge)
 
 [العربية](#-العربية) | [English](#-english)
 
