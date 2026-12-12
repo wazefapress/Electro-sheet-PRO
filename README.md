@@ -1,6 +1,24 @@
 # ⚡ ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية
 ## Interactive Electronic Component Datasheet & Testing Encyclopedia
-![License](https://img.shields.io/github/license/wazefapress/Electro-sheet-PRO?style=for-the-badge)
+
+
+<!-- Project Badges -->
+
+[![MIT License](https://img.shields.io/github/license/wazefapress/Electro-sheet-PRO?style=for-the-badge&color=blue)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/wazefapress/Electro-sheet-PRO?style=for-the-badge)](https://github.com/wazefapress/Electro-sheet-PRO/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/wazefapress/Electro-sheet-PRO?style=for-the-badge)](https://github.com/wazefapress/Electro-sheet-PRO/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/wazefapress/Electro-sheet-PRO?style=for-the-badge&color=orange)](https://github.com/wazefapress/Electro-sheet-PRO/issues)
+[![Pull Requests](https://img.shields.io/github/issues-pr/wazefapress/Electro-sheet-PRO?style=for-the-badge&color=green)](https://github.com/wazefapress/Electro-sheet-PRO/pulls)
+[![Last Commit](https://img.shields.io/github/last-commit/wazefapress/Electro-sheet-PRO?style=for-the-badge)](https://github.com/wazefapress/Electro-sheet-PRO/commits/main)
+[![Contributors](https://img.shields.io/github/contributors/wazefapress/Electro-sheet-PRO?style=for-the-badge)](https://github.com/wazefapress/Electro-sheet-PRO/graphs/contributors)
+
+[![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/Code_of_Conduct-Community-blue?style=for-the-badge)](CODE_OF_CONDUCT.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-red?style=for-the-badge)](SECURITY.md)
+[![Support](https://img.shields.io/badge/Support-Available-informational?style=for-the-badge)](SUPPORT.md)
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://wazefapress.github.io/Electro-sheet-PRO/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/wazefapress/Electro-sheet-PRO)
 
 [العربية](#-العربية) | [English](#-english)
 
