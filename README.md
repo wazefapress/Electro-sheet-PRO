@@ -1,7 +1,8 @@
 # ⚡ ElectroSheet PRO | الموسوعة التفاعلية لبيانات وفحص القطع الإلكترونية
 ## Interactive Electronic Component Datasheet & Testing Encyclopedia
 
-
+ملاحظة: تم إضافة قطع smd راجع الملفات المرفقة smd.html و ElectroSheet_SMD_PRO_200_Parts.xlsx و smd-parts.json
+و ملف ElectroSheet_PRO_Components_Database.xlsx للقطع THT
 <!-- Project Badges -->
 
 [![MIT License](https://img.shields.io/github/license/wazefapress/Electro-sheet-PRO?style=for-the-badge&color=blue)](LICENSE)
